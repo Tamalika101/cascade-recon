@@ -10,75 +10,32 @@ The design follows published industry practice. Oracle's reconciliation guidance
 
 ```mermaid
 flowchart TD
-    subgraph IN["Inputs"]
-        B["Bank statement CSV"]
-        L["Ledger CSV"]
-        C["Funnel config JSON"]
-    end
-
-    N["Normalize<br/>column mapping, dates, signs, cleaned text"]
+    IN["Bank CSV + Ledger CSV<br/>+ funnel config"] --> N["Normalize<br/>mapping, dates, signs, text"]
 
     subgraph RULES["Tier 1: deterministic rules"]
-        R1["Reference ID<br/>same ID and same amount"]
-        R2["Exact<br/>same amount, 0-5 days, one candidate both ways"]
-        R3["Fuzzy<br/>amount + date + text score; ties settled only by clear text"]
-        R4["Combination<br/>one line = sum of several, with a coincidence check"]
-        R1 --> R2 --> R3 --> R4
+        direction TB
+        R1["Reference ID"] --> R2["Exact"] --> R3["Fuzzy + tie-break"] --> R4["Combination"]
     end
 
-    SL["Shortlist builder<br/>open lines whose candidates already agree on amount"]
-
-    subgraph MODELS["Tiers 2 and 3: models"]
-        D["Decision model<br/>Strands Decider: picks one option or none, with a probability"]
-        M["LLM<br/>Qwen, Claude...: picks one option or none, with confidence"]
-        D -- "below threshold" --> M
-    end
-
-    G["Budget and safety gate<br/>max calls, max cost, largest amounts first, stop on errors"]
-
-    subgraph HUMAN["Tier 4: a person"]
-        Q["Review queue<br/>suggestions with reasons, plus exception buckets"]
-    end
-
-    subgraph OUT["Outputs"]
-        MT["matches.csv<br/>layer, confidence, reason per match"]
-        EX["exceptions.csv<br/>timing, missing from books, error, real problem"]
-        U["usage<br/>tokens, latency, cost per model call"]
-        RP["Reconciliation report<br/>and suggested journal entries"]
-    end
-
-    subgraph LOOP["Learning loop (designed, not built yet)"]
-        DEC["Confirmed and rejected decisions"]
-        LR["Learned rules<br/>payee aliases, usual amounts"]
-        FX["Few-shot examples<br/>for the LLM"]
-        TH["Threshold tuning<br/>per stage"]
-    end
-
-    B --> N
-    L --> N
-    C -.-> RULES
-    C -.-> MODELS
     N --> R1
-    R4 --> SL --> G --> D
-    D -- "match" --> MT
-    M -- "match" --> MT
-    M -- "not sure" --> Q
-    R4 -- "matched" --> MT
-    R4 -- "suggestions and leftovers" --> Q
-    D -.-> U
-    M -.-> U
-    Q -- "person accepts" --> MT
-    Q --> EX
-    MT --> RP
-    EX --> RP
+    R4 -- "can't prove" --> SL["Shortlist<br/>candidates already agree on amount<br/>largest amounts first, within budget"]
+    SL --> D["Tier 2: decision model<br/>picks an option or none, with a probability"]
+    D -- "below threshold" --> M["Tier 3: LLM<br/>picks an option or none, with confidence"]
+    M -- "not sure" --> Q["Tier 4: a person<br/>suggestions with reasons, exception buckets"]
+    R4 -- "no shortlist" --> Q
 
-    Q -.-> DEC
-    DEC -.-> LR -.-> RULES
-    DEC -.-> FX -.-> M
-    DEC -.-> TH -.-> MODELS
+    RULES -- "proved" --> OUT["Outputs<br/>matches with tier, confidence, reason<br/>exceptions, usage and cost, report"]
+    D -- "confident" --> OUT
+    M -- "confident" --> OUT
+    Q -- "decided" --> OUT
+
+    Q -. "decisions" .-> LOOP["Learning loop (designed)<br/>learned rules, examples, thresholds"]
+    LOOP -.-> RULES
+    LOOP -.-> D
+    LOOP -.-> M
 ```
 
-Dashed arrows are configuration, logging, or the planned learning loop. The loop is described in [learning-loop.md](learning-loop.md).
+Dashed arrows are the planned learning loop. The loop is described in [learning-loop.md](learning-loop.md).
 
 ## The tiers
 
