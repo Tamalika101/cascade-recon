@@ -7,30 +7,22 @@ Every month a reviewer confirms some suggestions and rejects others. Today those
 The principle: **learn rules and examples, not hidden weights.** Everything the loop learns stays visible, reviewable and reversible, because an auditor has to be able to ask why something matched.
 
 ```mermaid
-flowchart LR
-    subgraph RUN["Monthly run"]
-        T1["Rules"] --> T2["Decision model"] --> T3["LLM"] --> T4["Person"]
-    end
+flowchart TD
+    RUN["Monthly run<br/>rules → decision model → LLM → person"]
+    RUN -- "reviewer confirms, rejects, fixes buckets" --> DL[("Decision log<br/>every decision: who, when, why")]
 
-    T4 -- "confirm / reject / fix bucket" --> DL[("Decision log<br/>every decision, who, when, why")]
-
-    DL --> P["Pattern miner<br/>repeated confirmations,<br/>no contradictions"]
-
-    P --> LR["Learned rules<br/>(proposed)"]
-    LR --> AP{"Person approves<br/>'save as rule'"}
-    AP -- "yes" --> RS[("Rule store<br/>versioned, per firm")]
-    RS --> T1
+    DL --> P["Pattern miner<br/>repeated confirmations, no contradictions"]
+    P --> AP{"Reviewer approves<br/>'save as rule'?"}
+    AP -- "yes" --> RS[("Learned rules<br/>versioned, per firm")]
 
     DL --> EX["Example bank<br/>confirmed and rejected pairs"]
-    EX --> T3
+    DL --> CAL["Calibration<br/>was each confidence level right?"]
+    DL --> RM["Review memory<br/>rejected pairs, known exceptions"]
 
-    DL --> CAL["Calibration<br/>was the model right at each confidence?"]
-    CAL --> TH["Thresholds per stage"]
-    TH --> T2
-    TH --> T3
-
-    DL --> RQ["Review memory<br/>rejected suggestions, known exceptions"]
-    RQ --> T4
+    RS -- "Tier 1" --> NEXT["Next month's run"]
+    CAL -- "thresholds, Tiers 2 and 3" --> NEXT
+    EX -- "few-shot examples, Tier 3" --> NEXT
+    RM -- "shorter queue, Tier 4" --> NEXT
 ```
 
 ## What each tier learns
