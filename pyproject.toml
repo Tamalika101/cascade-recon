@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cascade-recon"
+version = "0.1.0"
+description = "Cascade Reconciliation: tiered matching with cost-aware escalation"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Tamalika"}]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cascade-recon = "cascade_recon.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Tamalika101/cascade-recon"
+
+[tool.setuptools]
+packages = ["cascade_recon"]
