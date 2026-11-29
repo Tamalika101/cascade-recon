@@ -15,7 +15,7 @@ from typing import Iterable
 
 from .models import (LAYER_COMBINATION, LAYER_EXACT, LAYER_FUZZY, LAYER_REFERENCE,
                      Match, MatchConfig, Suggestion, Transaction)
-from .text import similarity
+from .text import clean, similarity
 
 LAYER_REGISTRY: dict[str, type["Layer"]] = {}
 
@@ -214,6 +214,17 @@ class ExactLayer(Layer):
 # ---------------------------------------------------------------------------
 
 
+GENERIC_WORDS = {"ZELLE", "FROM", "TO", "REMOTE", "PLAN", "MEMBERSHIP", "CONTRACTOR", "FEE",
+                 "SVC", "SERVICE", "MONTHLY", "PURCHASE", "CARD", "VISA", "BANK", "ACCOUNT"}
+
+
+def shared_words(a: str, b: str) -> int:
+    """Distinctive words (3+ letters, not banking boilerplate) that appear in both texts."""
+    def words(text: str) -> set[str]:
+        return {w for w in clean(text).split() if len(w) >= 3 and w not in GENERIC_WORDS}
+    return len(words(a) & words(b))
+
+
 @register_layer
 class FuzzyLayer(Layer):
     """Score pairs on amount closeness, date distance and description similarity.
@@ -257,15 +268,21 @@ class FuzzyLayer(Layer):
             return -cfg.bank_lead_days <= lag_days(b, l) <= cfg.fuzzy_window_days
 
         def clear_best(x: Transaction, rivals: list[Transaction], bank_side: bool):
-            sims = sorted(((similarity(x.description, r.description) if bank_side
-                            else similarity(r.description, x.description)), r.id) for r in rivals)
-            sims.reverse()
+            # Evidence = distinctive words both texts contain (a payee's name), plus the
+            # overall similarity. The winner must lead on both, against every rival.
+            sims = []
+            for r in rivals:
+                sim = (similarity(x.description, r.description) if bank_side
+                       else similarity(r.description, x.description))
+                sims.append((shared_words(x.description, r.description), sim, r.id))
+            sims.sort(reverse=True)
             if not sims:
                 return None
             if len(sims) == 1:      # its rivals were settled already: now the only candidate
-                return sims[0][1], sims[0][0], 0.0
-            (top, tid), (second, _) = sims[0], sims[1]
-            if top >= cfg.strong_description and top - second >= cfg.description_lead:
+                return sims[0][2], sims[0][1], 0.0
+            (w1, top, tid), (w2, second, _) = sims[0], sims[1]
+            if w1 >= 1 and w1 > w2 and top >= cfg.strong_description \
+                    and top - second >= cfg.description_lead:
                 return tid, top, second
             return None
 
@@ -449,20 +466,20 @@ class CombinationLayer(Layer):
         return min(1.0, groups * (2 * tol + 1) / spread)
 
     @staticmethod
-    def low_information(group: list[Transaction], cands: list[tuple[int, Transaction]]) -> bool:
+    def low_information(group: list[Transaction], side: list[Transaction]) -> bool:
         """True if a group leans on amounts that carry little evidence.
 
-        An amount that appears more than once among the candidates (members on the same $99
-        plan, two $900 contractor payments) can be swapped or combined in many ways, and a
-        group made only of whole-ten-dollar amounts ($500.00 + $1,200.00) adds up far too
-        easily. A sum built from either is weak proof, so such groups are suggested, never
+        An amount that appears more than once on that side this period (members on the same
+        $99 plan, several $600 contractor payments) can be swapped or combined in many ways,
+        and a group made only of whole-dollar amounts ($600.00 + $35.00 + $3.00) adds up far
+        too easily. A sum built from either is weak proof, so such groups are suggested, never
         auto-matched. One round invoice among odd-cent amounts is fine.
         """
         counts: dict[int, int] = {}
-        for _, t in cands:
-            counts[abs(t.amount_cents)] = counts.get(abs(t.amount_cents), 0) + 1
-        repeated = any(counts[abs(t.amount_cents)] > 1 for t in group)
-        all_round = all(abs(t.amount_cents) % 1000 == 0 for t in group)
+        for t in side:
+            counts[t.amount_cents] = counts.get(t.amount_cents, 0) + 1
+        repeated = any(counts.get(t.amount_cents, 0) > 1 for t in group)
+        all_round = all(abs(t.amount_cents) % 100 == 0 for t in group)
         return repeated or all_round
 
     def _solutions(self, one: Transaction, cands: list[tuple[int, Transaction]],
@@ -505,7 +522,7 @@ class CombinationLayer(Layer):
                               f"this many open lines a chance match is about {chance:.0%} likely")
                 state.ambiguous.add(one.id)
                 continue
-            if len(sols) == 1 and self.low_information(sols[0], cands):
+            if len(sols) == 1 and self.low_information(sols[0], many):
                 group = sorted(sols[0], key=lambda t: t.source_row)
                 bank, ledger = ([one], group) if one_is_bank else (group, [one])
                 state.suggest(bank, ledger, self.name, 55,
