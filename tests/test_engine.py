@@ -202,6 +202,32 @@ def test_fuzzy_never_auto_matches_different_amounts():
     assert r.suggestions        # still offered to a person
 
 
+def test_returned_deposit_goes_to_missing_from_books():
+    ledger = [txn("ledger", 1, 0, 812.40, "Payment received - Acme Corp")]
+    bank = [txn("bank", 1, 1, 812.40, "ACH CREDIT ACME CORP"),
+            txn("bank", 2, 4, -812.40, "RETURNED DEPOSIT ITEM")]
+    r = run_matching(bank, ledger, period_end=D0 + timedelta(days=30))
+    buckets = {e.transaction_id: e.suggested_bucket for e in r.exceptions}
+    assert buckets["bank:2"] == "missing_from_books"
+
+
+def test_bill_entered_twice_a_week_apart_is_an_error():
+    ledger = [txn("ledger", 1, 0, -233.17, "Bill payment - Sysco"),
+              txn("ledger", 2, 7, -233.17, "Bill payment - Sysco")]
+    bank = [txn("bank", 1, 2, -233.17, "ACH DEBIT SYSCO")]
+    r = run_matching(bank, ledger, period_end=D0 + timedelta(days=30))
+    assert matched_pairs(r) == {frozenset({"bank:1", "ledger:1"})}
+    assert {e.transaction_id: e.suggested_bucket for e in r.exceptions}["ledger:2"] == "error"
+
+
+def test_partial_payment_is_suggested_not_matched():
+    ledger = [txn("ledger", 1, 0, 2400.00, "Payment received - Harbor Health INV-1050")]
+    bank = [txn("bank", 1, 2, 1000.00, "ACH CREDIT HARBOR HEALTH PAYMENT")]
+    r = run_matching(bank, ledger, period_end=D0 + timedelta(days=30))
+    assert not r.matches
+    assert any("partial" in s.reason for s in r.suggestions)
+
+
 def test_find_subsets_reports_ambiguity():
     pool = [txn("ledger", i, 0, v, "x") for i, v in enumerate([1.0, 2.0, 3.0, 4.0], start=1)]
     sols = find_subsets(500, pool, max_size=3, tol=0, limit=5)   # $5 = 1+4 = 2+3
@@ -281,7 +307,8 @@ def test_end_to_end_on_generated_data(tmp_path, seed):
     # which no rule can pair safely; those are left for models or a person, so recall < 100%.
     assert ev["pairs"]["recall"] >= 0.90
     assert ev["exception_bucket_accuracy"] == 1.0
-    for name in ("shared_id", "clean_no_id", "ambiguous_twins", "lump_deposit"):
+    for name in ("shared_id", "clean_no_id", "ambiguous_twins", "lump_deposit", "refund",
+                 "returned_payment", "duplicate_dated", "deposit_in_transit", "test_charge"):
         sc = ev["scenarios"][name]
         assert sc["correct"] == sc["total"], name
     g = ev["scenarios"]["garbled"]

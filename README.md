@@ -35,9 +35,9 @@ cascade-recon run --bank examples/sample/bank.csv --ledger examples/sample/ledge
 ```
 
 ```
-Matched 249/280 bank and 263/298 ledger lines (88.6%). By layer: {'reference_id': 98, 'exact': 110, 'fuzzy': 35, 'combination': 6}
-Exceptions: {'error': 12, 'needs_decision': 42, 'missing_from_books': 4, 'real_problem': 2, 'timing': 6}
-Match pairs  precision 100.0%  recall 97.8%
+Matched 229/280 bank and 242/295 ledger lines (81.9%). By layer: {'reference_id': 86, 'exact': 103, 'fuzzy': 32, 'combination': 7}
+Exceptions: {'missing_from_books': 12, 'needs_decision': 66, 'real_problem': 4, 'error': 13, 'timing': 9}
+Match pairs  precision 100.0%  recall 96.8%
 ```
 
 To add the models (Strands Decider and Qwen through [Ollama](https://ollama.com), or Claude), see [running it yourself](docs/running-locally.md).
@@ -51,7 +51,8 @@ To add the models (Strands Decider and Qwen through [Ollama](https://ollama.com)
 | [Design](docs/design.md) | Component diagram, every tier, the safety rules, code map |
 | [Learning loop](docs/learning-loop.md) | How each tier will learn from reviewers' decisions *(designed, not built yet)* |
 | [Benchmarks](docs/benchmarks.md) | Method, metrics and results so far |
-| [Synthetic data](docs/synthetic-data.md) | The test data generator and its scenarios |
+| [Synthetic data](docs/synthetic-data.md) | The test data generator and its 20 scenarios |
+| [Data realism plan](docs/data-realism-plan.md) | How the generator is being calibrated against real data |
 | [Running it yourself](docs/running-locally.md) | Laptop, server or EC2; Ollama or hosted models; config reference |
 
 ## Status

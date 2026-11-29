@@ -21,8 +21,10 @@ def load_truth(path: str | Path) -> list[dict]:
     rows = []
     with open(path) as f:
         for r in csv.DictReader(f):
+            banks = [f"bank:{x}" for x in r["bank_row"].split(";") if x]
             rows.append({
-                "bank": f"bank:{r['bank_row']}" if r["bank_row"] else None,
+                "bank": banks[0] if banks else None,
+                "banks": banks,
                 "ledger": [f"ledger:{x}" for x in r["ledger_rows"].split(";") if x],
                 "scenario": r["scenario"],
                 "layer": r["expected_layer"],
@@ -39,16 +41,18 @@ def evaluate(result: RunResult, truth_path: str | Path) -> dict:
     pred_pairs = {(b, l) for m in result.matches
                   for b in m.transaction_ids if b.startswith("bank:")
                   for l in m.transaction_ids if l.startswith("ledger:")}
-    true_pairs_all = {(t["bank"], l) for t in truth if t["outcome"] == "matched" for l in t["ledger"]}
-    true_pairs_auto = {(t["bank"], l) for t in truth
-                       if t["outcome"] == "matched" and t["layer"] in AUTO_LAYERS for l in t["ledger"]}
+    true_pairs_all = {(b, l) for t in truth if t["outcome"] == "matched"
+                      for b in t["banks"] for l in t["ledger"]}
+    true_pairs_auto = {(b, l) for t in truth if t["outcome"] == "matched" and t["layer"] in AUTO_LAYERS
+                       for b in t["banks"] for l in t["ledger"]}
 
     per = defaultdict(lambda: {"total": 0, "correct": 0, "right_layer": 0, "top_suggestion": 0,
                                "misses": []})
+    exc_correct = 0
     for t in truth:
         s = per[t["scenario"]]
         s["total"] += 1
-        ids = ([t["bank"]] if t["bank"] else []) + t["ledger"]
+        ids = t["banks"] + t["ledger"]
 
         if t["outcome"] == "matched" and t["layer"] in AUTO_LAYERS:
             m = match_of.get(t["bank"])
@@ -68,6 +72,7 @@ def evaluate(result: RunResult, truth_path: str | Path) -> dict:
         else:
             bucket = t["outcome"].split(":", 1)[1]
             ok = all(i in exc_of and exc_of[i].suggested_bucket == bucket for i in ids)
+            exc_correct += ok
             got = [(i, match_of[i].layer if i in match_of else exc_of[i].suggested_bucket) for i in ids]
             detail = f"expected {bucket}, got {got}"
         if ok:
@@ -90,9 +95,7 @@ def evaluate(result: RunResult, truth_path: str | Path) -> dict:
             "wrong": len(pred_pairs - true_pairs_all),
             "wrong_pairs": sorted(pred_pairs - true_pairs_all)[:10],
         },
-        "exception_bucket_accuracy": round(
-            sum(per[s]["correct"] for s in {t["scenario"] for t in exc_rows})
-            / len(exc_rows), 4) if exc_rows else 1.0,
+        "exception_bucket_accuracy": round(exc_correct / len(exc_rows), 4) if exc_rows else 1.0,
         "scenarios": {k: dict(v) for k, v in sorted(per.items())},
     }
 

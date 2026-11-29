@@ -45,6 +45,16 @@ DEFAULT_RATES = {
     "outstanding": 0.02,      # ledger payments not yet cleared at the bank (timing)
     "bank_fee": 0.015,        # bank-only fees never booked (missing from books)
     "unknown_charge": 0.007,  # bank-only odd debits (real problem)
+    # Added from practitioner lists of common discrepancy causes (docs/data-realism-plan.md).
+    "partial_payment": 0.01,  # customer pays part of an invoice (a person links it)
+    "overcharge": 0.01,       # vendor series billed 1-3% above the agreed amount
+    "processor_net": 0.02,    # card processor deposits sales minus its fee
+    "split_payment": 0.01,    # one invoice paid in two transfers (combination)
+    "refund": 0.01,           # money returned to a customer (matched like any payment)
+    "returned_payment": 0.005,  # customer deposit bounced: bank reverses it and charges a fee
+    "duplicate_dated": 0.01,  # same bill entered twice, a week or so apart, no reference
+    "deposit_in_transit": 0.01,  # deposit booked at month end, not yet at the bank
+    "test_charge": 0.003,     # tiny unknown charge followed by a larger one (card fraud)
     "repeated": 0.10,         # share of events in same-amount groups (plan prices, round payments)
     "repeated_named": 0.60,   # share of those whose bank text names the counterparty
     # Data-quality knobs.
@@ -56,12 +66,18 @@ DEFAULT_RATES = {
 PROFILES = {
     "easy": {"shared_id": 0.60, "garbled": 0.03, "transposed": 0.01, "twins": 0.005,
              "lump_deposit": 0.01, "duplicate": 0.005, "missing_ledger_ref": 0.05,
-             "repeated": 0.03, "repeated_named": 0.80},
+             "repeated": 0.03, "repeated_named": 0.80,
+             "partial_payment": 0.003, "overcharge": 0.003, "processor_net": 0.01,
+             "split_payment": 0.005, "returned_payment": 0.002, "duplicate_dated": 0.003,
+             "test_charge": 0.001},
     "realistic": {},
     "hard": {"shared_id": 0.20, "garbled": 0.20, "transposed": 0.03, "twins": 0.05,
              "lump_deposit": 0.04, "duplicate": 0.02, "outstanding": 0.03, "bank_fee": 0.02,
              "unknown_charge": 0.01, "missing_ledger_ref": 0.40,
-             "repeated": 0.20, "repeated_named": 0.40},
+             "repeated": 0.20, "repeated_named": 0.40,
+             "partial_payment": 0.02, "overcharge": 0.02, "processor_net": 0.04,
+             "split_payment": 0.02, "refund": 0.02, "returned_payment": 0.01,
+             "duplicate_dated": 0.02, "deposit_in_transit": 0.02, "test_charge": 0.006},
 }
 
 DATE_WINDOW_DAYS = 5    # exact layer's default window; garbled lines post beyond it
@@ -128,6 +144,11 @@ class TruthItem:
     scenario: str
     expected_layer: str     # reference_id | exact | fuzzy | combination | manual | none
     expected_outcome: str   # matched | exception:<bucket>
+    extra_banks: list = field(default_factory=list)  # more bank lines in the same match (split payments)
+
+    @property
+    def banks(self) -> list:
+        return ([self.bank] if self.bank else []) + list(self.extra_banks)
 
 
 @dataclass
@@ -481,6 +502,145 @@ def emit_unknown(w: World) -> None:
     w.truth.append(TruthItem(B, [], "unknown_charge", "none", "exception:real_problem"))
 
 
+def _lagged_day(w: World, lo: int = 1, hi: int = DATE_WINDOW_DAYS) -> tuple[date, int]:
+    lag = w.rng.randint(lo, hi)
+    return w.day_in(last_margin=lag), lag
+
+
+def emit_partial(w: World) -> None:
+    """Customer pays 30-70% of an invoice. Amounts differ, so no rule may match it."""
+    ev = make_event(w, "customer_payment")
+    paid = round(ev["cents"] * w.rng.uniform(0.3, 0.7))
+    if not w.claim_cents(paid):
+        return
+    day, lag = _lagged_day(w)
+    L = add_ledger(w, ev, day, ev["cents"], ev["ledger_ref"])
+    B = add_bank(w, day + timedelta(days=lag), paid, ev["bank_desc"], "")
+    w.truth.append(TruthItem(B, [L], "partial_payment", "manual", "matched"))
+
+
+def emit_overcharge_series(w: World) -> int:
+    """One vendor bills 1-3% above the agreed price on several bills in the month."""
+    rng = w.rng
+    cp = rng.choice(VENDORS)
+    k = rng.randint(3, 5)
+    pct = rng.uniform(0.01, 0.03)
+    made = 0
+    for _ in range(k):
+        ev = make_event(w, "vendor_bill", counterparty=cp)
+        charged = round(ev["cents"] * (1 + pct))
+        if not w.claim_cents(charged):
+            continue
+        day, lag = _lagged_day(w)
+        L = add_ledger(w, ev, day, ev["cents"], "")
+        B = add_bank(w, day + timedelta(days=lag), charged, ev["bank_desc"], "")
+        w.truth.append(TruthItem(B, [L], "overcharge", "manual", "matched"))
+        made += 1
+    return made
+
+
+def emit_processor_net(w: World) -> None:
+    """Card sales booked gross; the processor deposits them minus 2.6-2.9% + 30c."""
+    ev = make_event(w, "card_settlement")
+    fee = round(ev["cents"] * w.rng.uniform(0.026, 0.029)) + 30
+    net = ev["cents"] - fee
+    if not w.claim_cents(net):
+        return
+    day, lag = _lagged_day(w, 1, 3)
+    L = add_ledger(w, ev, day, ev["cents"], "")
+    B = add_bank(w, day + timedelta(days=lag), net, ev["bank_desc"], "")
+    w.truth.append(TruthItem(B, [L], "processor_net", "manual", "matched"))
+
+
+def emit_split(w: World) -> int:
+    """One invoice paid in two transfers, a day or two apart (many bank to one ledger)."""
+    rng = w.rng
+    while True:
+        a = rng.randint(30000, 200000)
+        b = rng.randint(30000, 200000)
+        if a % 100 and b % 100 and len({a, b, a + b} - w.used_cents) == 3 and a != b:
+            break
+    w.used_cents.update({a, b, a + b})
+    ev = make_event(w, "customer_payment", cents=a + b)
+    day = w.day_in(last_margin=5)
+    L = add_ledger(w, ev, day, a + b, "")
+    B1 = add_bank(w, day + timedelta(days=rng.randint(0, 2)), a, ev["bank_desc"], "")
+    B2 = add_bank(w, day + timedelta(days=rng.randint(2, 4)), b, ev["bank_desc"], "")
+    w.truth.append(TruthItem(B1, [L], "split_payment", "combination", "matched", extra_banks=[B2]))
+    return 1
+
+
+def emit_refund(w: World) -> None:
+    """Money returned to a customer: an outflow that looks like a receipt in reverse."""
+    rng = w.rng
+    cp = rng.choice(CUSTOMERS)
+    cents = w.unique_cents(40, 1500, -1)
+    day, lag = _lagged_day(w)
+    ev = dict(kind="refund", cp=cp, cents=cents, account="Sales Returns",
+              memo=f"Refund - {cp}", ledger_ref="")
+    L = add_ledger(w, ev, day, cents, "")
+    B = add_bank(w, day + timedelta(days=lag), cents,
+                 bank_text(rng.choice([f"ACH DEBIT REFUND {cp}", f"ONLINE TRANSFER TO {cp}"])), "")
+    w.truth.append(TruthItem(B, [L], "refund", "exact", "matched"))
+
+
+def emit_returned(w: World) -> int:
+    """A customer's deposit bounces: the deposit matches, then the bank reverses it
+    and charges a returned-item fee. Neither reversal is in the books yet."""
+    ev = make_event(w, "customer_payment")
+    day = w.day_in(last_margin=10)
+    lag = w.rng.randint(1, 3)
+    L = add_ledger(w, ev, day, ev["cents"], "")
+    B = add_bank(w, day + timedelta(days=lag), ev["cents"], ev["bank_desc"], "")
+    w.truth.append(TruthItem(B, [L], "returned_payment", "exact", "matched"))
+    back = day + timedelta(days=lag + w.rng.randint(2, 5))
+    R = add_bank(w, back, -ev["cents"], "RETURNED DEPOSIT ITEM", "")
+    w.truth.append(TruthItem(R, [], "returned_payment", "none", "exception:missing_from_books"))
+    F = add_bank(w, back, -1200, "RETURNED ITEM FEE", "")
+    w.truth.append(TruthItem(F, [], "returned_payment", "none", "exception:missing_from_books"))
+    return 3
+
+
+def emit_duplicate_dated(w: World) -> bool:
+    """Re-enter a no-reference bill a week or so later (a second person keyed it in)."""
+    cands = [t for t in w.truth if t.scenario == "clean_no_id" and t.ledger[0].cents < 0
+             and t.bank is not None and (w.end - t.bank.day).days >= 8
+             and not getattr(t, "_duplicated", False)]
+    if not cands:
+        return False
+    t = w.rng.choice(cands)
+    t._duplicated = True  # type: ignore[attr-defined]
+    orig = t.ledger[0]
+    day = t.bank.day + timedelta(days=w.rng.randint(1, min(7, (w.end - t.bank.day).days)))
+    dup = LedgerLine(day=day, cents=orig.cents, account=orig.account, memo=orig.memo, reference="")
+    w.ledger.append(dup)
+    w.truth.append(TruthItem(None, [dup], "duplicate_dated", "none", "exception:error"))
+    return True
+
+
+def emit_deposit_in_transit(w: World) -> None:
+    """Customer payment booked in the last days of the month; the bank posts it next month."""
+    day = w.end - timedelta(days=w.rng.randint(0, 3))
+    ev = make_event(w, "customer_payment", day=day)
+    L = add_ledger(w, ev, day, ev["cents"], ev["ledger_ref"])
+    w.truth.append(TruthItem(None, [L], "deposit_in_transit", "none", "exception:timing"))
+
+
+def emit_test_charge(w: World) -> int:
+    """A stolen card is tested with a tiny charge, then used for a larger one."""
+    rng = w.rng
+    merchant = rng.choice(["POS DEBIT QX*DIGITAL 8841", "POS DEBIT ZK*WEBSTORE 3310",
+                           "ONLINE PMT VV*GAMES 0072"])
+    day = w.day_in(last_margin=3)
+    small = w.unique_cents(0.5, 4.99, -1)
+    big = w.unique_cents(150, 900, -1)
+    B1 = add_bank(w, day, small, merchant, "")
+    B2 = add_bank(w, day + timedelta(days=rng.randint(0, 2)), big, merchant, "")
+    w.truth.append(TruthItem(B1, [], "test_charge", "none", "exception:real_problem"))
+    w.truth.append(TruthItem(B2, [], "test_charge", "none", "exception:real_problem"))
+    return 2
+
+
 # ---------------------------------------------------------------------------
 # Orchestration
 # ---------------------------------------------------------------------------
@@ -521,6 +681,22 @@ def generate(seed: int, period: str, n_events: int, rates: dict) -> World:
         emit_bank_fee(w); injected += 1
     for _ in range(n("unknown_charge")):
         emit_unknown(w); injected += 1
+    for _ in range(n("partial_payment")):
+        emit_partial(w); injected += 1
+    for _ in range(max(1, round(n_events * rates["overcharge"] / 4)) if rates["overcharge"] > 0 else 0):
+        injected += emit_overcharge_series(w)
+    for _ in range(n("processor_net")):
+        emit_processor_net(w); injected += 1
+    for _ in range(n("split_payment")):
+        injected += emit_split(w)
+    for _ in range(n("refund")):
+        emit_refund(w); injected += 1
+    for _ in range(n("returned_payment")):
+        injected += emit_returned(w)
+    for _ in range(n("deposit_in_transit")):
+        emit_deposit_in_transit(w); injected += 1
+    for _ in range(max(1, round(n_events * rates["test_charge"] / 2)) if rates["test_charge"] > 0 else 0):
+        injected += emit_test_charge(w)
 
     # Fixed events always reconcile by reference (payroll provider and landlord send IDs).
     fixed = fixed_schedule(w)
@@ -546,6 +722,8 @@ def generate(seed: int, period: str, n_events: int, rates: dict) -> World:
     # Duplicates last, so they can copy any shared-ID line.
     for _ in range(n("duplicate")):
         emit_duplicate(w)
+    for _ in range(n("duplicate_dated")):
+        emit_duplicate_dated(w)
     return w
 
 
@@ -571,19 +749,24 @@ def finalize(w: World, opening: int) -> dict:
     # must be explained by an injected exception. Prove it before writing files.
     bank_only = sum(t.bank.cents for t in w.truth if t.bank and not t.ledger)
     ledger_only = sum(l.cents for t in w.truth if t.bank is None for l in t.ledger)
+    # Pairs whose amounts legitimately differ: swapped digits, partial payments,
+    # overcharges, processor fees taken out of a deposit.
     transposition = sum(t.bank.cents - t.ledger[0].cents for t in w.truth
                         if t.scenario == "transposed")
-    assert bank_close - ledger_close == bank_only - ledger_only + transposition, \
+    amount_diffs = sum(sum(b.cents for b in t.banks) - sum(l.cents for l in t.ledger)
+                       for t in w.truth if t.bank and t.ledger)
+    assert bank_close - ledger_close == bank_only - ledger_only + amount_diffs, \
         "reconciling identity failed"
 
     # Every line appears in exactly one truth row.
-    seen_bank = [t.bank.row for t in w.truth if t.bank]
+    seen_bank = [b.row for t in w.truth for b in t.banks]
     seen_ledger = [l.row for t in w.truth for l in t.ledger]
     assert sorted(seen_bank) == list(range(1, len(w.bank) + 1)), "bank rows not covered once"
     assert sorted(seen_ledger) == list(range(1, len(w.ledger) + 1)), "ledger rows not covered once"
 
     return dict(bank_close=bank_close, ledger_close=ledger_close, bank_only=bank_only,
-                ledger_only=ledger_only, transposition=transposition)
+                ledger_only=ledger_only, transposition=transposition,
+                other_amount_diffs=amount_diffs - transposition)
 
 
 def money(c: int) -> str:
@@ -614,7 +797,7 @@ def write_outputs(w: World, out: Path, meta: dict) -> None:
         wr = csv.writer(f)
         wr.writerow(["bank_row", "ledger_rows", "scenario", "expected_layer", "expected_outcome"])
         for t in truth_rows:
-            wr.writerow([t.bank.row if t.bank else "",
+            wr.writerow([";".join(str(b.row) for b in t.banks),
                          ";".join(str(l.row) for l in sorted(t.ledger, key=lambda l: l.row)),
                          t.scenario, t.expected_layer, t.expected_outcome])
 
@@ -669,6 +852,7 @@ def main() -> None:
                 "bank_only_items": money(bal["bank_only"]),
                 "ledger_only_items_reversed": money(-bal["ledger_only"]),
                 "transposition_errors": money(bal["transposition"]),
+                "partial_overcharge_and_fee_differences": money(bal["other_amount_diffs"]),
             },
         },
         "id_coverage": {

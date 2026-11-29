@@ -384,6 +384,41 @@ class FuzzyLayer(Layer):
             if b.id in state.unmatched and l.id in state.unmatched and per_bank[b.id] < 3:
                 state.suggest([b], [l], self.name, score, reason, transposition=transposed)
                 per_bank[b.id] += 1
+        self.suggest_amount_differs(state, per_bank)
+
+    PAYEE_TEXT = 0.5          # text similarity that counts as "same payee"
+    AMOUNT_RATIO = (0.25, 1.2)  # bank / book: partial payments up to small overcharges
+
+    def suggest_amount_differs(self, state: MatchState, per_bank: dict[str, int]) -> None:
+        """Same payee, nearby date, different amount: a partial payment, a processor fee
+        taken out of a deposit, or an overcharge. Never matched, only suggested, so the
+        reviewer sees the likely partner instead of searching for it."""
+        cfg = state.cfg
+        ledger = state.open_ledger()
+        for b in state.open_bank():
+            if per_bank.get(b.id):
+                continue
+            found = []
+            for l in ledger:
+                if not same_sign(b.amount_cents, l.amount_cents) or l.amount_cents == b.amount_cents:
+                    continue
+                days = lag_days(b, l)
+                if not -cfg.bank_lead_days <= days <= cfg.fuzzy_window_days:
+                    continue
+                ratio = b.amount_cents / l.amount_cents
+                if not self.AMOUNT_RATIO[0] <= ratio <= self.AMOUNT_RATIO[1]:
+                    continue
+                sim = similarity(b.description, l.description)
+                if sim >= self.PAYEE_TEXT and shared_words(b.description, l.description) >= 1:
+                    found.append((sim, -abs(days), l, days, ratio))
+            found.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            for sim, _, l, days, ratio in found[:3]:
+                diff = abs(b.amount - l.amount)
+                kind = ("partial payment?" if ratio < 0.9 else
+                        "fee taken out?" if ratio < 1 else "charged more than booked?")
+                state.suggest([b], [l], self.name, 50,
+                              f"Same payee text ({sim:.0%} similar), {describe_lag(days)}, but the amount "
+                              f"differs by {diff:.2f} ({ratio:.0%} of the book amount): {kind}")
 
 
 # ---------------------------------------------------------------------------

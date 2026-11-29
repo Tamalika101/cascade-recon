@@ -18,7 +18,8 @@ def exact_candidates(b, window=5):
 
 problems = Counter(); ok = Counter()
 for t in truth:
-    s = t["scenario"]; br = int(t["bank_row"]) if t["bank_row"] else None
+    s = t["scenario"]; brs = [int(x) for x in t["bank_row"].split(";") if x]
+    br = brs[0] if brs else None
     lrs = [int(x) for x in t["ledger_rows"].split(";") if x]
     b = B.get(br)
     if s == "shared_id":
@@ -49,6 +50,29 @@ for t in truth:
         unique_both = len(c) == 1 and len(back) == 1
         good = (l0["amt"] == b["amt"] and same >= 2 and lrs[0] in c
                 and (t["expected_layer"] == "exact") == unique_both)
+    elif s in ("partial_payment", "overcharge", "processor_net"):
+        l0 = L[lrs[0]]
+        ratio = b["amt"] / l0["amt"] if l0["amt"] else 0
+        bounds = {"partial_payment": (0.29, 0.71), "overcharge": (1.009, 1.031),
+                  "processor_net": (0.95, 0.9999)}[s]
+        good = bounds[0] <= ratio <= bounds[1] and not exact_candidates(b)
+    elif s == "split_payment":
+        good = len(brs) == 2 and round(sum(B[x]["amt"] for x in brs), 2) == L[lrs[0]]["amt"]
+    elif s == "refund":
+        good = b["amt"] < 0 and exact_candidates(b) == lrs
+    elif s == "returned_payment":
+        if lrs:
+            good = exact_candidates(b) == lrs and b["amt"] > 0
+        else:
+            good = b["amt"] < 0 and not exact_candidates(b)
+    elif s == "duplicate_dated":
+        l0 = L[lrs[0]]
+        twins = [k for k, l in L.items() if k != lrs[0] and l["amt"] == l0["amt"]]
+        good = br is None and len(twins) == 1 and 0 < (l0["date"] - L[twins[0]]["date"]).days <= 14
+    elif s == "deposit_in_transit":
+        good = br is None and L[lrs[0]]["amt"] > 0
+    elif s == "test_charge":
+        good = b["amt"] < 0 and not lrs and not exact_candidates(b)
     elif s == "outstanding_check":
         good = br is None and L[lrs[0]]["ref"].startswith("CHK-")
     else:

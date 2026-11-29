@@ -26,21 +26,23 @@ The question this benchmark answers: **for the lines rules can't settle, what do
 
 ### Baseline: rules only
 
-3 seeds per row, mean ± standard deviation. "Lines" counts bank plus ledger lines. Generated with this repo's current rules on the current generator (repeated amounts included).
+3 seeds per row, mean ± standard deviation. "Lines" counts bank plus ledger lines. Generated with this repo's current rules on the current generator (20 scenarios, including repeated amounts and the nine mismatch types from the [data realism plan](data-realism-plan.md)).
 
 | Profile | Lines | Precision | Recall (all) | Left after rules | Items for a person | Person-hours |
 |---|---|---|---|---|---|---|
-| easy | 1,942 | 100.00% ± 0.00% | 98.2% ± 0.5% | 5.3% | 103 ± 16 | 3.4 |
-| easy | 19,384 | 99.99% ± 0.02% | 94.4% ± 0.1% | 7.6% | 1,464 ± 20 | 48.8 |
-| realistic | 1,918 | 100.00% ± 0.00% | 88.4% ± 1.0% | 14.9% | 285 ± 9 | 9.5 |
-| realistic | 19,263 | 100.00% ± 0.00% | 82.7% ± 0.2% | 18.9% | 3,646 ± 29 | 121.5 |
-| hard | 1,862 | 100.00% ± 0.00% | 64.6% ± 1.8% | 36.0% | 668 ± 25 | 22.3 |
-| hard | 18,612 | 100.00% ± 0.00% | 57.7% ± 0.6% | 42.6% | 7,927 ± 96 | 264.2 |
+| easy | 1,934 | 100.00% ± 0.00% | 95.3% ± 1.4% | 8.7% | 169 ± 21 | 5.6 |
+| easy | 19,314 | 99.97% ± 0.03% | 91.4% ± 0.2% | 11.0% | 2,122 ± 23 | 70.7 |
+| realistic | 1,914 | 100.00% ± 0.00% | 79.9% ± 2.1% | 23.1% | 443 ± 29 | 14.8 |
+| realistic | 19,229 | 100.00% ± 0.00% | 76.1% ± 0.4% | 26.2% | 5,041 ± 55 | 168.0 |
+| hard | 1,856 | 100.00% ± 0.00% | 51.4% ± 1.4% | 50.0% | 925 ± 21 | 30.8 |
+| hard | 18,536 | 100.00% ± 0.00% | 44.9% ± 0.6% | 56.3% | 10,423 ± 99 | 347.4 |
 
 What this shows:
 
-- **Rules are safe:** precision stays at or near 100% at every size. The one exception is a single coincidental group in one 10,000-event month (see [known limits](#known-limits)).
-- **Rules leave a lot behind as data gets messier and busier.** On realistic data, about 15–19% of lines are left; on hard data, 36–43%. That leftover is exactly what the model tiers are for, and what they'll be measured on.
+- **Rules are safe:** precision stays at 100% everywhere except the easy 10,000-event months, where a handful of coincidental sums slip through (see [known limits](#known-limits)).
+- **Rules leave a lot behind as data gets messier and busier:** about a quarter of lines on realistic data and half on hard data. That leftover is what the model tiers are for, and what they'll be measured on.
+- **Some of the leftover isn't for models at all.** Partial payments, overcharges and processor fees have different amounts on each side, so they go straight to a person (with a suggestion). Bounced deposits, duplicates and fraud charges are exceptions to act on, not matches to find.
+- **Realistic auto-match (about 76–80%) is below the 85–92% vendors report.** Vendor figures are best-case and usually assume good bank feeds and integrations, so the realistic profile may be on the harsh side. Calibrating against real books will settle it.
 - **Scale hurts recall even with the same mix,** because a busier month puts more look-alikes inside the same date window.
 
 ### First local model run (preliminary)
@@ -99,7 +101,7 @@ More options are in [benchmarks/README.md](../benchmarks/README.md).
 
 ## Known limits
 
-- **Coincidental sums at high density.** In a 10,000-event month, two unrelated ledger lines occasionally add up exactly to a bank line in the same few days. The combination rule's coincidence check catches most of these, but not every one.
+- **Coincidental sums at high density.** In a 10,000-event month, unrelated lines occasionally add up exactly to a line on the other side within the same few days. The combination rule's coincidence check catches most of these, but not every one.
 - **Synthetic data.** Results compare methods on the same problems; they don't predict accuracy on your books.
 - **Local latency.** Laptop timings are for comparison only. Production latency depends on hardware and batching.
 - **Prices.** Cost figures use the configured per-token prices; check your provider's current rates before quoting them.

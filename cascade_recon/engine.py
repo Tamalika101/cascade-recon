@@ -16,6 +16,8 @@ from .models import (BUCKET_ERROR, BUCKET_MISSING, BUCKET_PROBLEM, BUCKET_TIMING
                      ExceptionItem, Match, MatchConfig, Suggestion, Transaction)
 
 FEE_PATTERN = re.compile(r"\b(FEE|FEES|SVC|SERVICE CHARGE|INTEREST|OVERDRAFT)\b")
+RETURN_PATTERN = re.compile(r"\b(RETURNED|RETURN ITEM|NSF|CHARGEBACK|REVERSAL)\b")
+DUPLICATE_DAYS = 14   # a second ledger entry this close to a matched twin looks like a re-entry
 
 
 @dataclass
@@ -79,6 +81,13 @@ def classify_exceptions(state: MatchState, period_end: date) -> list[ExceptionIt
                       if i.startswith("ledger:")]
     seen_ref_amt = {(t.reference_id, t.amount_cents) for t in matched_ledger if t.reference_id}
     seen_doc = {(t.txn_date, t.amount_cents, t.description) for t in matched_ledger}
+    matched_by_amt_desc: dict[tuple, list] = defaultdict(list)
+    for t in matched_ledger:
+        matched_by_amt_desc[(t.amount_cents, t.description)].append(t.txn_date)
+
+    def near_twin(t) -> bool:
+        return any(abs((t.txn_date - d).days) <= DUPLICATE_DAYS
+                   for d in matched_by_amt_desc.get((t.amount_cents, t.description), []))
 
     out: list[ExceptionItem] = []
     for t in state.bank + state.ledger:
@@ -91,6 +100,9 @@ def classify_exceptions(state: MatchState, period_end: date) -> list[ExceptionIt
         if t.source == "bank":
             if FEE_PATTERN.search(t.description.upper()):
                 bucket, why = BUCKET_MISSING, "Bank fee or interest not recorded in the books; post an entry"
+            elif RETURN_PATTERN.search(t.description.upper()) and t.amount_cents < 0:
+                bucket, why = BUCKET_MISSING, ("Deposit returned by the bank (bounced payment); reverse the "
+                                               "receipt in the books and follow up with the customer")
             elif transposed:
                 bucket, why = BUCKET_ERROR, ("Amount matches a ledger line with two digits swapped "
                                              "(difference is a multiple of 9); correct the ledger entry")
@@ -108,6 +120,9 @@ def classify_exceptions(state: MatchState, period_end: date) -> list[ExceptionIt
             if (t.reference_id and (t.reference_id, t.amount_cents) in seen_ref_amt) or \
                     (t.txn_date, t.amount_cents, t.description) in seen_doc:
                 bucket, why = BUCKET_ERROR, "Likely duplicate of an entry that already matched; reverse it"
+            elif near_twin(t):
+                bucket, why = BUCKET_ERROR, ("Same amount and description as an entry that already matched, "
+                                             f"within {DUPLICATE_DAYS} days; likely entered twice, reverse it")
             elif transposed:
                 bucket, why = BUCKET_ERROR, ("Amount matches a bank line with two digits swapped "
                                              "(difference is a multiple of 9); correct this entry")

@@ -8,24 +8,25 @@
   "events_requested": 300,
   "rows": {
     "bank": 280,
-    "ledger": 298,
-    "truth": 290
+    "ledger": 295,
+    "truth": 293
   },
   "balances": {
     "opening": "26616.98",
-    "bank_closing": "61813.92",
-    "ledger_closing": "58137.01",
-    "difference": "3676.91",
+    "bank_closing": "59152.48",
+    "ledger_closing": "59988.58",
+    "difference": "-836.10",
     "explained_by": {
-      "bank_only_items": "-793.30",
-      "ledger_only_items_reversed": "4470.21",
-      "transposition_errors": "0.00"
+      "bank_only_items": "-5272.47",
+      "ledger_only_items_reversed": "7674.14",
+      "transposition_errors": "-0.45",
+      "partial_overcharge_and_fee_differences": "-3237.32"
     }
   },
   "id_coverage": {
-    "bank_ref_present": 0.479,
-    "ledger_ref_present": 0.671,
-    "shared_ref_lines": 98
+    "bank_ref_present": 0.414,
+    "ledger_ref_present": 0.62,
+    "shared_ref_lines": 86
   },
   "date_window_days": {
     "exact": 5,
@@ -34,23 +35,32 @@
   "scenario_counts": {
     "ambiguous_twins": 6,
     "bank_fee_missing": 4,
-    "clean_no_id": 109,
+    "clean_no_id": 97,
+    "deposit_in_transit": 3,
+    "duplicate_dated": 3,
     "duplicate_entry": 4,
-    "garbled": 21,
+    "garbled": 16,
     "lump_deposit": 6,
     "outstanding_check": 6,
+    "overcharge": 4,
+    "partial_payment": 3,
+    "processor_net": 6,
+    "refund": 3,
     "repeated_amount": 30,
-    "shared_id": 98,
-    "transposed": 4,
+    "returned_payment": 6,
+    "shared_id": 86,
+    "split_payment": 3,
+    "test_charge": 2,
+    "transposed": 3,
     "unknown_charge": 2
   },
   "expected_layer_counts": {
-    "combination": 6,
-    "exact": 110,
-    "fuzzy": 40,
-    "manual": 16,
-    "none": 20,
-    "reference_id": 98
+    "combination": 9,
+    "exact": 103,
+    "fuzzy": 35,
+    "manual": 29,
+    "none": 31,
+    "reference_id": 86
   },
   "rates": {
     "shared_id": 0.4,
@@ -62,6 +72,15 @@
     "outstanding": 0.02,
     "bank_fee": 0.015,
     "unknown_charge": 0.007,
+    "partial_payment": 0.01,
+    "overcharge": 0.01,
+    "processor_net": 0.02,
+    "split_payment": 0.01,
+    "refund": 0.01,
+    "returned_payment": 0.005,
+    "duplicate_dated": 0.01,
+    "deposit_in_transit": 0.01,
+    "test_charge": 0.003,
     "repeated": 0.1,
     "repeated_named": 0.6,
     "missing_ledger_ref": 0.15,
