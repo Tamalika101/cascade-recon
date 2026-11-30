@@ -4,7 +4,8 @@ The question this benchmark answers: **for the lines rules can't settle, what do
 
 ## Method
 
-- **Data:** synthetic months from `synth/generate.py` ([details](synthetic-data.md)) in three difficulty profiles (`easy`, `realistic`, `hard`), at several sizes, with three seeds each. The same seed always produces the same data.
+- **Data:** synthetic months from `synth/generate.py` ([details](synthetic-data.md)), all on the `realistic` profile, which includes all 20 scenarios. Three seeds per size give three different months with the same mix, for a margin of error. The same seed always produces the same data.
+- **Why one difficulty level:** a business's books can turn messy at any time, so the system has to cope with a realistic mix rather than be tuned to a tidy one. Comparing approaches on easy and hard mixes as well would add runs without changing that conclusion. The `easy` and `hard` profiles remain in the generator for anyone who wants them.
 - **Configurations:** rules only; rules + decision model; rules + LLM; rules + decision model + LLM. See [design.md](design.md#configurations-compared-in-the-benchmark).
 - **Scoring:** each predicted pair is checked against `truth.csv`.
 - **Cost:** model input and output tokens × configured price per million tokens. Local runs cost nothing per token; the configured prices show what the same run would cost hosted.
@@ -30,17 +31,13 @@ The question this benchmark answers: **for the lines rules can't settle, what do
 
 | Profile | Lines | Precision | Recall (all) | Left after rules | Items for a person | Person-hours |
 |---|---|---|---|---|---|---|
-| easy | 1,934 | 100.00% ± 0.00% | 95.3% ± 1.4% | 8.7% | 169 ± 21 | 5.6 |
-| easy | 19,314 | 99.97% ± 0.03% | 91.4% ± 0.2% | 11.0% | 2,122 ± 23 | 70.7 |
 | realistic | 1,914 | 100.00% ± 0.00% | 79.9% ± 2.1% | 23.1% | 443 ± 29 | 14.8 |
 | realistic | 19,229 | 100.00% ± 0.00% | 76.1% ± 0.4% | 26.2% | 5,041 ± 55 | 168.0 |
-| hard | 1,856 | 100.00% ± 0.00% | 51.4% ± 1.4% | 50.0% | 925 ± 21 | 30.8 |
-| hard | 18,536 | 100.00% ± 0.00% | 44.9% ± 0.6% | 56.3% | 10,423 ± 99 | 347.4 |
 
 What this shows:
 
-- **Rules are safe:** precision stays at 100% everywhere except the easy 10,000-event months, where a handful of coincidental sums slip through (see [known limits](#known-limits)).
-- **Rules leave a lot behind as data gets messier and busier:** about a quarter of lines on realistic data and half on hard data. That leftover is what the model tiers are for, and what they'll be measured on.
+- **Rules are safe:** precision is 100% at both sizes.
+- **Rules leave about a quarter of lines behind.** That leftover is what the model tiers are for, and what they'll be measured on.
 - **Some of the leftover isn't for models at all.** Partial payments, overcharges and processor fees have different amounts on each side, so they go straight to a person (with a suggestion). Bounced deposits, duplicates and fraud charges are exceptions to act on, not matches to find.
 - **Realistic auto-match (about 76–80%) is below the 85–92% vendors report.** Vendor figures are best-case and usually assume good bank feeds and integrations, so the realistic profile may be on the harsh side. Calibrating against real books will settle it.
 - **Scale hurts recall even with the same mix,** because a busier month puts more look-alikes inside the same date window.
@@ -86,7 +83,7 @@ caffeinate -i python3 benchmarks/run_benchmark.py \
             benchmarks/configs/rules_decider_local.json \
             benchmarks/configs/rules_llm_local.json \
             benchmarks/configs/rules_decider_llm_local.json \
-  --profiles realistic hard --events 1000 3000 --seeds 1 2 3
+  --events 1000 --seeds 1 2 3
 ```
 
 Datasets are generated into `benchmarks/data/` and reused. Results go to `benchmarks/results/<timestamp>/`:

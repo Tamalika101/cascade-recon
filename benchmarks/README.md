@@ -55,7 +55,7 @@ caffeinate -i python3 benchmarks/run_benchmark.py \
   --configs benchmarks/configs/rules_only.json \
             benchmarks/configs/rules_llm_local.json \
             benchmarks/configs/rules_decider_llm_local.json \
-  --profiles realistic hard --events 10000 --seeds 1 2 3
+  --events 1000 --seeds 1 2 3
 ```
 
 Datasets are generated once into `benchmarks/data/` and reused. Results go to
@@ -72,7 +72,7 @@ Datasets are generated once into `benchmarks/data/` and reused. Results go to
 | Option | Meaning |
 |---|---|
 | `--configs` | One or more config files |
-| `--profiles` | `easy`, `realistic`, `hard` (difficulty mix of the synthetic data) |
+| `--profiles` | Difficulty mix of the synthetic data. Benchmarks use `realistic` (the default); `easy` and `hard` exist for experiments |
 | `--events` | Transactions per dataset; several values allowed, e.g. `--events 1000 10000` |
 | `--seeds` | Datasets per profile; more seeds give tighter error bars |
 | `--minutes-per-item` | Assumed minutes a person spends per open item (default 2) |
