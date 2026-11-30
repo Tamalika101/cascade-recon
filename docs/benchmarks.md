@@ -44,31 +44,48 @@ What this shows:
 
 ### Local models: 1,000-event months
 
-Three realistic months at 1,000 events, on a 16 GB Apple-silicon MacBook Pro, Strands Decider 2B and Qwen 3.5 9B through Ollama (MLX runner), with no order-swap check. Run on 29 November 2026. Mean ± standard deviation across the three months.
+Three realistic months at 1,000 events, on a 16 GB Apple-silicon MacBook Pro, Strands Decider 2B and Qwen 3.5 9B through Ollama (MLX runner), no order-swap check. Mean ± standard deviation across the three months.
 
-| Configuration | Precision | Wrong matches per month | Recall (all) | Items for a person | Model time per month | Cost / 1k lines (hosted-equivalent) |
+#### Run 2 (current code): evidence in every option, coin tosses kept from models
+
+Run on 29 November 2026, after the changes below.
+
+| Configuration | Precision | Wrong matches (3 months) | Recall (all) | Items for a person | Model time per month | Cost / 1k lines (hosted-equivalent) |
 |---|---|---|---|---|---|---|
 | Rules only | 100.00% | 0 | 79.9% ± 2.1% | 443 ± 29 | none | $0 |
-| Rules + decision model | 100.00% | 0 | 79.9% ± 2.1% | 443 ± 29 | 7 s | $0.0006 |
-| Rules + Qwen | 96.40% ± 0.15% | 32 | 91.2% ± 0.6% | 216 ± 12 | 153 s | $0.0024 |
-| Rules + decision model + Qwen | 96.47% ± 0.24% | 31 | 91.2% ± 0.6% | 217 ± 13 | 158 s | $0.0029 |
+| Rules + decision model (threshold 0.9) | 100.00% | 0 | 80.4% ± 2.0% | 435 ± 28 | 4 s | $0.0003 |
+| Rules + Qwen | 99.96% ± 0.07% | 1 | 90.4% ± 1.2% | 294 ± 25 | 102 s | $0.0015 |
+| Rules + decision model + Qwen | 99.96% ± 0.07% | 1 | 90.4% ± 1.2% | 294 ± 25 | 97 s | $0.0017 |
 
-**What it shows:**
+- **Wrong matches fell from about 32 a month to 1 in three months,** while Qwen still cuts the manual queue by a third (443 to 294 items) and lifts recall from 80% to 90%.
+- **121 questions a month on average never reached a model** because the evidence couldn't separate the candidates; they go to a person.
+- **The decision model now answers instead of abstaining,** but the 0.9 threshold throws most answers away. Checking every pick it made against the answer key:
 
-- **Qwen halves the manual queue,** from 443 to 216 items a month, and lifts recall from 80% to 91%. About 90 questions a month reach it; calls take 1.5 s at the median, 2.6 s at the 95th percentile.
-- **But it makes about 32 wrong matches a month,** which breaks the project's core rule. Replaying its answers against the answer key shows where they come from:
-  - **Look-alike twins** (two same-amount payments from the same payer a day apart): it matched all 60 across the three months, and every one was wrong. No method can tell these apart, so any automatic pick is a guess. In this generator the closest date is always the wrong pairing, so Qwen's preference for the closest date got 0 of 60 right; on real data, the same guessing would be wrong about half the time.
-  - **Same-amount groups with generic bank text** ("MOBILE DEPOSIT", $99): 35 of its 111 matches were wrong.
-  - **Where it helped, it was right every time:** garbled bank descriptions (50 matched) and deposits covering several invoices (51 matched, from groups the rules had found).
-- **The decision model, as configured, adds nothing.** It answered "none" on 263 of 278 questions and never reached the 0.9 acceptance threshold (its highest probability was 0.90). That's safe, but it does no work, so the full cascade behaves like rules + Qwen with a few seconds' overhead.
+  | Decider's probability | Picks | Right |
+  |---|---|---|
+  | below 0.6 | 11 | 10 |
+  | 0.6–0.7 | 7 | 7 |
+  | 0.7–0.8 | 15 | 15 |
+  | 0.8–0.85 | 30 | 30 |
+  | 0.85–0.9 | 10 | 10 |
+  | 0.9 and above | 12 | 12 |
 
-**What to change before the next run:**
+  84 of its 85 picks were right; the one wrong pick was below 0.6. At 0.9 it accepted only 12. **The local configs now use 0.7,** which would have accepted 67 picks with none wrong, handing those to the cheap model instead of Qwen. Because this threshold was chosen on these three months, it has to be confirmed on months it hasn't seen (seeds 4–6) before it's reported as a result.
 
-1. **Don't ask a model to choose between indistinguishable candidates.** *Done:* lines whose candidates the evidence can't tell apart now go straight to a person. Replaying Qwen's answers from this run against the new rule: the 60 twins and 61 generic same-amount lines are no longer sent to a model, wrong matches fall from 95 to 3 across the three months, and the 148 correct matches on garbled text, group deposits and named payees are kept. (Some correct guesses on generic lines are given up too; that's the price of not guessing.) To be confirmed by a fresh run.
-2. **Better questions for the decision model.** *Done:* each option now lists its evidence (a vowel-dropped payee name, a shared reference, a matching item count), the question no longer says "clearly", and the date hint no longer implies a hard 5-day limit. Its threshold will be re-checked against the next run.
-3. **The order-swap check** for the LLM, as a second guard. Not added yet.
+#### Run 1: before the changes
 
-Raw results: `results.csv`, `summary.md` and one JSON per run, kept with the benchmark output on the machine that ran it.
+Same months and models, run earlier the same night.
+
+| Configuration | Precision | Wrong matches per month | Recall (all) | Items for a person |
+|---|---|---|---|---|
+| Rules + Qwen | 96.40% ± 0.15% | 32 | 91.2% ± 0.6% | 216 ± 12 |
+| Rules + decision model + Qwen | 96.47% ± 0.24% | 31 | 91.2% ± 0.6% | 217 ± 13 |
+
+Replaying Qwen's answers against the answer key showed every wrong match came from candidates no evidence could separate: look-alike twins from one payer (60 of 60 wrong; the generator happens to make the closest date the wrong pairing, which is the pick Qwen favoured) and same-amount lines with generic bank text (35 of 111 wrong). The decision model answered "none" to 263 of 278 questions. Where there was real evidence (garbled names, deposits covering several invoices), Qwen was right every time.
+
+**Changes made between the runs:** each option now lists its evidence (a vowel-dropped payee name, a shared reference, a matching item count); the question no longer says "clearly"; the date hint no longer implies a hard 5-day limit; and lines whose candidates the evidence can't separate skip the models entirely (`skip_indistinguishable`).
+
+Raw results (`results.csv`, `summary.md`, one JSON per run) stay with the benchmark output on the machine that ran it.
 
 ### Large-scale run with local models
 
