@@ -70,7 +70,7 @@ To add the models (Strands Decider and Qwen through [Ollama](https://ollama.com)
 
 ```
 cascade_recon/   the engine (standard library only)
-benchmarks/      benchmark runner and funnel configs
+benchmarks/      benchmark runner, funnel configs, and the six benchmark months
 synth/           synthetic data generator and checker
 examples/sample/ one generated month with its answer key
 mappings/        column mappings for bank and ledger CSVs

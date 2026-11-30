@@ -3,7 +3,7 @@
 
     python benchmarks/run_benchmark.py \\
         --configs benchmarks/configs/rules_only.json benchmarks/configs/rules_decider_llm_local.json \\
-        --events 1000 --seeds 1 2 3
+        --events 1000 10000 --seeds 1 2 3
 
 For every config x profile x seed it generates (or reuses) a dataset, runs the funnel,
 scores it against truth.csv and records accuracy, cost, latency and manual effort.
@@ -159,10 +159,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--configs", nargs="+", required=True)
     ap.add_argument("--profiles", nargs="+", default=["realistic"], choices=["easy", "realistic", "hard"])
-    ap.add_argument("--events", type=int, nargs="+", default=[1000])
+    ap.add_argument("--events", type=int, nargs="+", default=[1000, 10000])
     ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--minutes-per-item", type=float, default=2.0)
-    ap.add_argument("--data-dir", default=str(ROOT / "benchmarks/data"))
+    ap.add_argument("--data-dir", default=str(ROOT / "benchmarks/datasets"),
+                    help="where datasets live; the six realistic benchmark months are committed here, "
+                         "anything else is generated on first use")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 

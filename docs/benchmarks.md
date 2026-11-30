@@ -75,7 +75,7 @@ python3 benchmarks/run_benchmark.py \
   --events 300 --seeds 1
 ```
 
-Large (an overnight job on a laptop, because LLM calls run one at a time; `caffeinate -i` keeps a Mac awake):
+Full benchmark: three realistic months at 1,000 events and three at 10,000. On a 16 GB Mac, expect roughly 4 hours, almost all of it LLM calls, which run one at a time. A realistic 10,000-event month sends about 1,100 lines to the LLM, about 30 minutes at 1.5 s per call; a 1,000-event month sends about 100. Run the 1,000-event months first (`--events 1000`) to measure your machine's speed. `caffeinate -i` keeps a Mac awake:
 
 ```bash
 caffeinate -i python3 benchmarks/run_benchmark.py \
@@ -83,10 +83,10 @@ caffeinate -i python3 benchmarks/run_benchmark.py \
             benchmarks/configs/rules_decider_local.json \
             benchmarks/configs/rules_llm_local.json \
             benchmarks/configs/rules_decider_llm_local.json \
-  --events 1000 --seeds 1 2 3
+  --events 1000 10000 --seeds 1 2 3
 ```
 
-Datasets are generated into `benchmarks/data/` and reused. Results go to `benchmarks/results/<timestamp>/`:
+The six benchmark months are committed in `benchmarks/datasets/`, so everyone runs on identical data even if the generator changes later. Any other size or seed is generated there on first use. Results go to `benchmarks/results/<timestamp>/`:
 
 | File | Contents |
 |---|---|

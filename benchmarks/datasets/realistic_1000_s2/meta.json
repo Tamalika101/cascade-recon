@@ -1,0 +1,89 @@
+{
+  "seed": 2,
+  "profile": "realistic",
+  "period": {
+    "start": "2026-11-01",
+    "end": "2026-11-30"
+  },
+  "events_requested": 1000,
+  "rows": {
+    "bank": 924,
+    "ledger": 989,
+    "truth": 969
+  },
+  "balances": {
+    "opening": "34980.95",
+    "bank_closing": "216146.02",
+    "ledger_closing": "215858.60",
+    "difference": "287.42",
+    "explained_by": {
+      "bank_only_items": "-13732.16",
+      "ledger_only_items_reversed": "26253.36",
+      "transposition_errors": "-969.84",
+      "partial_overcharge_and_fee_differences": "-11263.94"
+    }
+  },
+  "id_coverage": {
+    "bank_ref_present": 0.447,
+    "ledger_ref_present": 0.614,
+    "shared_ref_lines": 287
+  },
+  "date_window_days": {
+    "exact": 5,
+    "fuzzy": 10
+  },
+  "scenario_counts": {
+    "ambiguous_twins": 20,
+    "bank_fee_missing": 15,
+    "clean_no_id": 318,
+    "deposit_in_transit": 10,
+    "duplicate_dated": 10,
+    "duplicate_entry": 15,
+    "garbled": 52,
+    "lump_deposit": 20,
+    "outstanding_check": 20,
+    "overcharge": 9,
+    "partial_payment": 10,
+    "processor_net": 20,
+    "refund": 10,
+    "repeated_amount": 100,
+    "returned_payment": 15,
+    "shared_id": 287,
+    "split_payment": 10,
+    "test_charge": 4,
+    "transposed": 17,
+    "unknown_charge": 7
+  },
+  "expected_layer_counts": {
+    "combination": 30,
+    "exact": 345,
+    "fuzzy": 102,
+    "manual": 97,
+    "none": 108,
+    "reference_id": 287
+  },
+  "rates": {
+    "shared_id": 0.4,
+    "garbled": 0.08,
+    "transposed": 0.02,
+    "twins": 0.02,
+    "lump_deposit": 0.02,
+    "duplicate": 0.015,
+    "outstanding": 0.02,
+    "bank_fee": 0.015,
+    "unknown_charge": 0.007,
+    "partial_payment": 0.01,
+    "overcharge": 0.01,
+    "processor_net": 0.02,
+    "split_payment": 0.01,
+    "refund": 0.01,
+    "returned_payment": 0.005,
+    "duplicate_dated": 0.01,
+    "deposit_in_transit": 0.01,
+    "test_charge": 0.003,
+    "repeated": 0.1,
+    "repeated_named": 0.6,
+    "missing_ledger_ref": 0.15,
+    "bank_trace_ref": 0.3
+  }
+}

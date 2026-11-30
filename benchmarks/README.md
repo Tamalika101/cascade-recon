@@ -55,10 +55,10 @@ caffeinate -i python3 benchmarks/run_benchmark.py \
   --configs benchmarks/configs/rules_only.json \
             benchmarks/configs/rules_llm_local.json \
             benchmarks/configs/rules_decider_llm_local.json \
-  --events 1000 --seeds 1 2 3
+  --events 1000 10000 --seeds 1 2 3
 ```
 
-Datasets are generated once into `benchmarks/data/` and reused. Results go to
+The six benchmark months are committed in `benchmarks/datasets/`; other sizes and seeds are generated there on first use. Results go to
 `benchmarks/results/<timestamp>/`:
 
 | File | Contents |
