@@ -42,26 +42,37 @@ What this shows:
 - **Realistic auto-match (about 76–80%) is below the 85–92% vendors report.** Vendor figures are best-case and usually assume good bank feeds and integrations, so the realistic profile may be on the harsh side. Calibrating against real books will settle it.
 - **Scale hurts recall even with the same mix,** because a busier month puts more look-alikes inside the same date window.
 
-### First local model run (preliminary)
+### Local models: 1,000-event months
 
-One month of 300 events, one seed, `realistic` profile, on a 16 GB Apple-silicon Mac with Strands Decider 2B and Qwen 3.5 9B through Ollama. **This ran on an earlier version of the rules and generator** (before repeated amounts were added), so treat it as a first look, not a result.
+Three realistic months at 1,000 events, on a 16 GB Apple-silicon MacBook Pro, Strands Decider 2B and Qwen 3.5 9B through Ollama (MLX runner), with no order-swap check. Run on 29 November 2026. Mean ± standard deviation across the three months.
 
-| Configuration | Wrong automatic matches | Items for a person |
-|---|---|---|
-| Rules only | 0 | 40 |
-| Rules + decision model | 0 | 40 |
-| Rules + Qwen | 6 | 20 |
-| Rules + decision model + Qwen | 6 | 20 |
+| Configuration | Precision | Wrong matches per month | Recall (all) | Items for a person | Model time per month | Cost / 1k lines (hosted-equivalent) |
+|---|---|---|---|---|---|---|
+| Rules only | 100.00% | 0 | 79.9% ± 2.1% | 443 ± 29 | none | $0 |
+| Rules + decision model | 100.00% | 0 | 79.9% ± 2.1% | 443 ± 29 | 7 s | $0.0006 |
+| Rules + Qwen | 96.40% ± 0.15% | 32 | 91.2% ± 0.6% | 216 ± 12 | 153 s | $0.0024 |
+| Rules + decision model + Qwen | 96.47% ± 0.24% | 31 | 91.2% ± 0.6% | 217 ± 13 | 158 s | $0.0029 |
 
-What it showed:
+**What it shows:**
 
-- **The decision model was safe but timid.** It answered "none" on garbled bank text and abstained on look-alike twins: no wrong matches, but no help either. Calls took about 0.06 s each once loaded.
-- **Qwen was helpful but overconfident.** It correctly matched all 4 garbled lines. But on the 6 twin pairs, which no method can tell apart, it picked option A with "high" confidence every time and was wrong every time. Calls took about 1.5 s each.
-- **What to try next:** an order-swap check for the LLM (ask twice with the options reversed and accept only if both answers agree), which should catch exactly that failure; and better prompts for the decision model on garbled text.
+- **Qwen halves the manual queue,** from 443 to 216 items a month, and lifts recall from 80% to 91%. About 90 questions a month reach it; calls take 1.5 s at the median, 2.6 s at the 95th percentile.
+- **But it makes about 32 wrong matches a month,** which breaks the project's core rule. Replaying its answers against the answer key shows where they come from:
+  - **Look-alike twins** (two same-amount payments from the same payer a day apart): it matched all 60 across the three months, and every one was wrong. No method can tell these apart, so any automatic pick is a guess. In this generator the closest date is always the wrong pairing, so Qwen's preference for the closest date got 0 of 60 right; on real data, the same guessing would be wrong about half the time.
+  - **Same-amount groups with generic bank text** ("MOBILE DEPOSIT", $99): 35 of its 111 matches were wrong.
+  - **Where it helped, it was right every time:** garbled bank descriptions (50 matched) and deposits covering several invoices (51 matched, from groups the rules had found).
+- **The decision model, as configured, adds nothing.** It answered "none" on 263 of 278 questions and never reached the 0.9 acceptance threshold (its highest probability was 0.90). That's safe, but it does no work, so the full cascade behaves like rules + Qwen with a few seconds' overhead.
+
+**What to change before the next run:**
+
+1. **Don't ask a model to choose between indistinguishable candidates.** If two or more candidates have the same amount and equally similar text, send the line straight to a person. This targets both sources of wrong matches.
+2. **The order-swap check** for the LLM (ask twice with the options reversed, accept only matching answers), as a second guard.
+3. **Revisit the decision model's threshold and prompt,** so it settles the clear cases (garbled names, group deposits) cheaply instead of passing them all to Qwen.
+
+Raw results: `results.csv`, `summary.md` and one JSON per run, kept with the benchmark output on the machine that ran it.
 
 ### Large-scale run with local models
 
-In progress. Command and expected run time are below. Results will be added here with the configs, machine and model versions used.
+Not run yet. A realistic 10,000-event month sends about 1,100 lines to the LLM, about 30 minutes per configuration that uses it.
 
 ## Running the benchmark
 
