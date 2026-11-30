@@ -62,7 +62,7 @@ To add the models (Strands Decider and Qwen through [Ollama](https://ollama.com)
 | Rule tiers (reference ID, exact, fuzzy, combination) | Working, tested |
 | Decision model and LLM tiers, budgets, cost tracking | Working, tested with local and hosted models |
 | Benchmark runner and synthetic data | Working |
-| Benchmark with local models | First run done on 1,000-event months ([results](docs/benchmarks.md#local-models-1000-event-months)); 10,000-event run next |
+| Benchmark with local models | Done on 1,000-event months: no wrong matches, manual queue cut by about 30% ([results](docs/benchmarks.md#local-models-1000-event-months)); 10,000-event run next |
 | Learning loop | Designed |
 | Three-way matching (payment processor reports) | Planned |
 

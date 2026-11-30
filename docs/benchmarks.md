@@ -46,7 +46,22 @@ What this shows:
 
 Three realistic months at 1,000 events, on a 16 GB Apple-silicon MacBook Pro, Strands Decider 2B and Qwen 3.5 9B through Ollama (MLX runner), no order-swap check. Mean ± standard deviation across the three months.
 
-#### Run 2 (current code): evidence in every option, coin tosses kept from models
+#### Run 3 (current code, unseen months): decision model at 0.7
+
+Three new realistic months (seeds 4–6) that weren't used to choose any setting. Run on 30 November 2026.
+
+| Configuration | Precision | Wrong matches (3 months) | Recall (all) | Items for a person | Model time per month | Cost / 1k lines (hosted-equivalent) |
+|---|---|---|---|---|---|---|
+| Rules only | 100.00% | 0 | 82.0% ± 2.2% | 415 ± 28 | none | $0 |
+| Rules + decision model | 100.00% | 0 | 88.0% ± 0.4% | 340 ± 8 | 4 s | $0.0003 |
+| Rules + Qwen | 100.00% | 0 | 90.8% ± 0.3% | 287 ± 9 | 85 s | $0.0014 |
+| **Rules + decision model + Qwen** | **100.00%** | **0** | **90.9% ± 0.3%** | **287 ± 9** | **50 s** | **$0.0010** |
+
+- **No wrong matches in any configuration,** on months the settings were never tuned on. The 0.7 threshold holds.
+- **The decision model now earns its place.** On its own, in 4 seconds a month, it cuts the manual queue from 415 to 340 items. In the full cascade it settles about 20 lines a month that would otherwise go to Qwen, so the cascade matches Qwen's accuracy with **about 40% less model time and 30% lower cost.**
+- **Against rules alone, the full cascade** lifts automatic matching from 82% to 91% and cuts the manual queue by about 30% (415 to 287 items, about 4 hours of review a month at 2 minutes an item), without a single wrong match.
+
+#### Run 2 (threshold 0.9, same months as run 1): evidence in every option, coin tosses kept from models
 
 Run on 29 November 2026, after the changes below.
 
