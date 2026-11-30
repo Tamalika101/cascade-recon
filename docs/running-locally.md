@@ -105,6 +105,7 @@ A provider is a small class in `cascade_recon/ai.py` that turns a question into 
 | `accept_confidence` | llm | Confidence levels to accept: any of `high`, `medium`, `low` |
 | `max_candidates` | stage | Options shown per question |
 | `max_calls`, `max_cost_usd` | stage | Budget per run; anything beyond it goes to a person |
+| `skip_indistinguishable`, `indistinguishable_margin` | stage | Send lines whose candidates the evidence can't tell apart straight to a person (default on, margin 0.15) |
 | `max_consecutive_errors` | stage | Stop the stage after this many failed calls in a row |
 | `price_in_per_mtok`, `price_out_per_mtok` | stage | Dollars per million tokens, used for cost figures |
 | `name` | stage | Label in results; needed if two stages share a kind |

@@ -64,9 +64,9 @@ Three realistic months at 1,000 events, on a 16 GB Apple-silicon MacBook Pro, St
 
 **What to change before the next run:**
 
-1. **Don't ask a model to choose between indistinguishable candidates.** If two or more candidates have the same amount and equally similar text, send the line straight to a person. This targets both sources of wrong matches.
-2. **The order-swap check** for the LLM (ask twice with the options reversed, accept only matching answers), as a second guard.
-3. **Revisit the decision model's threshold and prompt,** so it settles the clear cases (garbled names, group deposits) cheaply instead of passing them all to Qwen.
+1. **Don't ask a model to choose between indistinguishable candidates.** *Done:* lines whose candidates the evidence can't tell apart now go straight to a person. Replaying Qwen's answers from this run against the new rule: the 60 twins and 61 generic same-amount lines are no longer sent to a model, wrong matches fall from 95 to 3 across the three months, and the 148 correct matches on garbled text, group deposits and named payees are kept. (Some correct guesses on generic lines are given up too; that's the price of not guessing.) To be confirmed by a fresh run.
+2. **Better questions for the decision model.** *Done:* each option now lists its evidence (a vowel-dropped payee name, a shared reference, a matching item count), the question no longer says "clearly", and the date hint no longer implies a hard 5-day limit. Its threshold will be re-checked against the next run.
+3. **The order-swap check** for the LLM, as a second guard. Not added yet.
 
 Raw results: `results.csv`, `summary.md` and one JSON per run, kept with the benchmark output on the machine that ran it.
 

@@ -63,6 +63,10 @@ The three safety rules that matter most, learned the hard way on the synthetic d
 
 Models only see open bank lines whose candidate ledger entries **already agree on amount** (or exact-sum groups the rules found). Swapped digits, fees and unknown charges never reach a model. The model's only job is the judgment the rules can't make: *which of these same-amount entries is this?* For example, it might link `GRNWY SVCS*7Q2` to "Greenway Facilities".
 
+Each option carries the **evidence** found for it, spelled out in plain words: a payee name with its vowels dropped inside run-together bank text ("bank text 'ULN' is 'Uline' with the vowels dropped"), a shared reference, or an item count that matches a group ("the bank line says 4 items and this group has 4 entries"). Small decision models weigh evidence they're given far better than they discover it.
+
+**Coin tosses never reach a model.** If two or more candidates have the same amount and the evidence doesn't favour one of them (look-alike payments from one payer, or several $99 lines that say only "MOBILE DEPOSIT"), the line goes straight to a person. Any pick there would be a guess. In the first local benchmark, every wrong model match came from exactly these cases. (`skip_indistinguishable`, on by default.)
+
 Each question is built fresh just before the call, so a line matched earlier can't be offered twice. Items are handled **largest amount first**, so a limited budget is spent where the money is.
 
 ### Tier 2: decision model

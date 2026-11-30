@@ -19,7 +19,8 @@ from cascade_recon.ai import (AnthropicChat, Decision, DecisionItem, OllamaChat,
                       ProviderError, Usage, parse_llm_reply, parse_probabilities)
 from cascade_recon.funnel import load_config  # noqa: E402
 from cascade_recon.model_stages import ModelStage, StageConfig, build_items  # noqa: E402
-from test_engine import txn  # noqa: E402
+from datetime import timedelta  # noqa: E402
+from test_engine import D0, txn  # noqa: E402
 
 # --- a fake Ollama / Anthropic server ---------------------------------------------------
 
@@ -159,10 +160,10 @@ def test_items_only_for_lines_with_agreeing_amounts():
 
 def test_decider_threshold_controls_auto_match():
     bank, ledger = twins()
-    sure = ModelStage(StageConfig("decider", threshold=0.9), FixedProvider("A", 0.95))
+    sure = ModelStage(StageConfig("decider", skip_indistinguishable=False, threshold=0.9), FixedProvider("A", 0.95))
     r = run_matching(bank, ledger, extra_layers=[sure])
     assert r.summary["matches_by_layer"].get("decider") == 2
-    unsure = ModelStage(StageConfig("decider", threshold=0.9), FixedProvider("A", 0.6))
+    unsure = ModelStage(StageConfig("decider", skip_indistinguishable=False, threshold=0.9), FixedProvider("A", 0.6))
     r = run_matching(bank, ledger, extra_layers=[unsure])
     assert "decider" not in r.summary["matches_by_layer"]
     assert {u["outcome"] for u in r.usage} == {"escalated"}
@@ -170,16 +171,16 @@ def test_decider_threshold_controls_auto_match():
 
 def test_llm_accepts_only_configured_confidence():
     bank, ledger = twins()
-    med = ModelStage(StageConfig("llm", accept_confidence=["high"]), FixedProvider("A", 0.7))
+    med = ModelStage(StageConfig("llm", skip_indistinguishable=False, accept_confidence=["high"]), FixedProvider("A", 0.7))
     assert "llm" not in run_matching(bank, ledger, extra_layers=[med]).summary["matches_by_layer"]
-    ok = ModelStage(StageConfig("llm", accept_confidence=["high", "medium"]), FixedProvider("A", 0.7))
+    ok = ModelStage(StageConfig("llm", skip_indistinguishable=False, accept_confidence=["high", "medium"]), FixedProvider("A", 0.7))
     assert run_matching(bank, ledger, extra_layers=[ok]).summary["matches_by_layer"]["llm"] == 2
 
 
 def test_budget_cap_and_cost_accounting():
     bank, ledger = twins()
     prov = FixedProvider("none", 0.9)
-    stage = ModelStage(StageConfig("llm", max_calls=1, price_in_per_mtok=2.0, price_out_per_mtok=10.0), prov)
+    stage = ModelStage(StageConfig("llm", skip_indistinguishable=False, max_calls=1, price_in_per_mtok=2.0, price_out_per_mtok=10.0), prov)
     r = run_matching(bank, ledger, extra_layers=[stage])
     outcomes = [u["outcome"] for u in r.usage]
     assert outcomes == ["said_none", "over_budget"] and prov.calls == 1
@@ -188,19 +189,19 @@ def test_budget_cap_and_cost_accounting():
 
 def test_three_stage_escalation_and_error_stop():
     bank, ledger = twins()
-    decider = ModelStage(StageConfig("decider", threshold=0.99), FixedProvider("A", 0.9))
-    llm = ModelStage(StageConfig("llm"), FixedProvider("A", 0.9))
+    decider = ModelStage(StageConfig("decider", skip_indistinguishable=False, threshold=0.99), FixedProvider("A", 0.9))
+    llm = ModelStage(StageConfig("llm", skip_indistinguishable=False), FixedProvider("A", 0.9))
     r = run_matching(bank, ledger, extra_layers=[decider, llm])
     assert r.summary["matches_by_layer"] == {"llm": 2}
     assert r.remaining_after["decider"] == 4 and r.remaining_after["llm"] == 0
-    broken = ModelStage(StageConfig("llm", max_consecutive_errors=2), FixedProvider(fail=True))
+    broken = ModelStage(StageConfig("llm", skip_indistinguishable=False, max_consecutive_errors=2), FixedProvider(fail=True))
     with pytest.raises(ProviderError, match="2 errors"):
         run_matching(bank + [txn("bank", 3, 4, -500.00, "X")], ledger, extra_layers=[broken])
 
 
 def test_model_stage_against_fake_ollama(fake_server):
     bank, ledger = twins()
-    spec = StageConfig("decider", threshold=0.9, extra={"base_url": fake_server})
+    spec = StageConfig("decider", skip_indistinguishable=False, threshold=0.9, extra={"base_url": fake_server})
     r = run_matching(bank, ledger, extra_layers=[ModelStage(spec, OllamaDecider(base_url=fake_server))])
     assert r.summary["matches_by_layer"]["decider"] == 2
 
@@ -259,3 +260,38 @@ def test_timeout_becomes_a_provider_error_not_a_crash():
             OllamaChat(base_url=f"http://127.0.0.1:{server.server_port}", timeout_s=1).decide(item())
     finally:
         server.shutdown()
+
+
+def test_indistinguishable_candidates_go_to_a_person_without_a_model_call():
+    bank, ledger = twins()          # same amount, same payee text: nothing to choose on
+    prov = FixedProvider("A", 0.95)
+    stage = ModelStage(StageConfig("llm"), prov)
+    r = run_matching(bank, ledger, period_end=D0 + timedelta(days=30), extra_layers=[stage])
+    assert prov.calls == 0
+    assert not [m for m in r.matches if m.layer == "llm"]
+    assert {u["outcome"] for u in r.usage} == {"indistinguishable"}
+
+
+def test_options_carry_evidence_for_garbled_text_and_item_counts():
+    from cascade_recon.model_stages import evidence
+    b = txn("bank", 1, 6, -3744.52, "ACHDBTULN*RAJW")
+    clues, _ = evidence(b, [txn("ledger", 1, 0, -3744.52, "Bill payment - Uline BILL-651")])
+    assert any("ULN" in c and "Uline" in c for c in clues)
+    dep = txn("bank", 2, 2, 300.00, "DEPOSIT 2 ITEMS")
+    pair = [txn("ledger", 2, 0, 100.00, "Payment received - Acme"),
+            txn("ledger", 3, 0, 200.00, "Payment received - Foxglove")]
+    clues, strength = evidence(dep, pair)
+    assert any("says 2 items" in c for c in clues) and strength >= 1
+
+
+def test_named_payee_is_distinguishable_and_asked():
+    bank = [txn("bank", 1, 2, 99.00, "ZELLE FROM MARIA GARCIA")]
+    ledger = [txn("ledger", 1, 0, 99.00, "Membership - Maria Garcia $99 plan"),
+              txn("ledger", 2, 1, 99.00, "Membership - Kofi Mensah $99 plan")]
+    # the rules' tie-break would settle this; switch it off to test the stage alone
+    from cascade_recon.models import MatchConfig
+    cfg = MatchConfig(strong_description=2.0)
+    prov = FixedProvider("A", 0.95)
+    stage = ModelStage(StageConfig("llm"), prov)
+    r = run_matching(bank, ledger, cfg, period_end=D0 + timedelta(days=30), extra_layers=[stage])
+    assert prov.calls == 1

@@ -46,6 +46,7 @@ class DecisionItem:
     options: dict[str, str]           # option key -> description, includes "none"
     option_ids: dict[str, list[str]] = field(default_factory=dict)  # key -> ledger ids
     value_cents: int = 0              # used to prioritise items under a budget
+    scores: dict[str, float] = field(default_factory=dict)  # key -> strength of text evidence
 
 
 @dataclass
@@ -144,8 +145,9 @@ LLM_SYSTEM = (
     "You reconcile bank statements against a company's accounting records. "
     "You will see one bank line and a few candidate book entries whose amounts already agree. "
     "Decide which candidate records the same real-world transaction. Bank descriptions are often "
-    "abbreviated or garbled, and banks usually post 0 to 5 days after the book date, sometimes later. "
-    "Never guess: if two options fit equally well, or none clearly fits, answer \"none\". "
+    "abbreviated or garbled (vowels dropped, words run together), and banks usually post a few days "
+    "after the book date, sometimes a week or more. Each option lists the evidence found for it. "
+    "Never guess: if two options fit equally well, or none fits, answer \"none\". "
     'Reply with JSON only: {"choice": "<option key or none>", "confidence": "high|medium|low", '
     '"reason": "<one short sentence>"}'
 )

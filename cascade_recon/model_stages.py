@@ -14,11 +14,13 @@ What the models are allowed to do is deliberately narrow:
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from .ai import NONE, DecisionItem, ProviderError
 from .layers import Layer, MatchState, describe_lag, lag_days
 from .models import Transaction
+from .text import similarity, skeleton
 
 
 @dataclass
@@ -35,6 +37,10 @@ class StageConfig:
     price_in_per_mtok: float = 0.0            # $ per million input tokens
     price_out_per_mtok: float = 0.0           # $ per million output tokens
     max_consecutive_errors: int = 3
+    # Don't ask a model to choose between candidates the evidence can't tell apart (same amount,
+    # equally good text): any pick would be a guess, so the line goes straight to a person.
+    skip_indistinguishable: bool = True
+    indistinguishable_margin: float = 0.15
     extra: dict = field(default_factory=dict)  # provider settings: base_url, timeout_s, think, ...
 
     @classmethod
@@ -54,6 +60,58 @@ class StageConfig:
 def describe_txn(t: Transaction) -> str:
     ref = f" | ref {t.reference_id}" if t.reference_id else ""
     return f"{t.txn_date.isoformat()} | {t.amount:+,.2f} | {t.description}{ref}"
+
+
+# Words in book descriptions that say nothing about who the money is from or to.
+BOILERPLATE = {"PAYMENT", "PAYMENTS", "RECEIVED", "BILL", "INVOICE", "CONTRACTOR", "MEMBERSHIP", "PLAN",
+               "REFUND", "SETTLEMENT", "SUBSCRIPTION", "TRANSFER", "DEPOSIT", "MONTHLY", "SERVICES",
+               "SERVICE", "CHECK", "FEE", "FEES", "THE", "AND", "FOR", "LLC", "INC", "CORP", "LTD"}
+
+
+def evidence(b: Transaction, opt: list[Transaction]) -> tuple[list[str], float]:
+    """Plain-language clues that link a bank line to a candidate, and how strong they are.
+
+    A small decision model weighs evidence it's given far better than it discovers it, so the
+    clues a careful reader would notice are spelled out: a payee name with its vowels dropped
+    inside run-together bank text, a shared reference, an item count that matches a group.
+    """
+    bank_upper = b.description.upper()
+    compact = re.sub(r"[^A-Z0-9]", "", bank_upper)
+    clues: list[str] = []
+    seen: set[str] = set()
+    for l in opt:
+        if l.reference_id:
+            ref = re.sub(r"[^A-Z0-9]", "", l.reference_id.upper())
+            if ref and ref in compact and ref not in seen:
+                seen.add(ref)
+                clues.append(f"same reference {l.reference_id}")
+        for w in re.findall(r"[A-Za-z]{3,}", l.description):
+            W = w.upper()
+            if W in BOILERPLATE or W in seen:
+                continue
+            sk = skeleton(W)
+            if W in compact:
+                clues.append(f"bank text contains '{W}'")
+            elif len(sk) >= 3 and sk != W and sk in compact:
+                clues.append(f"bank text '{sk}' is '{w}' with the vowels dropped")
+            elif len(W) >= 5 and W[:4] in compact:
+                clues.append(f"bank text starts like '{w}'")
+            else:
+                continue
+            seen.add(W)
+    strength = float(len(clues))
+    m = re.search(r"\b(\d+)\s*ITEMS?\b", bank_upper)
+    if m and len(opt) > 1:
+        n = int(m.group(1))
+        if n == len(opt):
+            clues.append(f"the bank line says {n} items and this group has {n} entries")
+            strength += 1
+        else:
+            clues.append(f"the bank line says {n} items but this group has {len(opt)} entries")
+            strength -= 1
+    if len(opt) == 1:
+        strength += similarity(b.description, opt[0].description)
+    return clues[:4], strength
 
 
 def _combination_groups(state: MatchState) -> dict[str, list[list[str]]]:
@@ -91,7 +149,7 @@ def build_item(state: MatchState, b: Transaction, max_candidates: int,
         return None
 
     keys = [chr(ord("A") + i) for i in range(len(options))]
-    desc, ids = {}, {}
+    desc, ids, scores = {}, {}, {}
     for k, opt in zip(keys, options):
         if len(opt) == 1:
             l = opt[0]
@@ -99,17 +157,19 @@ def build_item(state: MatchState, b: Transaction, max_candidates: int,
         else:
             parts = "; ".join(f"{l.txn_date:%m-%d} {l.amount:,.2f} {l.description}" for l in opt)
             desc[k] = f"{len(opt)} entries that together total {b.amount:+,.2f}: {parts}"
+        clues, scores[k] = evidence(b, opt)
+        desc[k] += f". Evidence: {'; '.join(clues)}" if clues else ". Evidence: amount and date only"
         ids[k] = [l.id for l in opt]
     desc[NONE] = "None of these is the same transaction"
     return DecisionItem(
         bank_id=b.id,
         state=(f"Bank statement line: {describe_txn(b)}\n"
                f"The candidate book entries below have amounts that already agree with it. "
-               f"Banks usually post 0 to {cfg.exact_window_days} days after the book date, and "
-               f"bank descriptions are often abbreviated."),
+               f"Banks usually post a few days after the book date, sometimes a week or more, and "
+               f"bank descriptions are often abbreviated, with vowels dropped or words run together."),
         instructions=("Which book entry records the same transaction as the bank line? "
-                      "Choose 'none' if no entry clearly does."),
-        options=desc, option_ids=ids, value_cents=abs(b.amount_cents))
+                      "Answer 'none' only if none of them fits."),
+        options=desc, option_ids=ids, value_cents=abs(b.amount_cents), scores=scores)
 
 
 def build_items(state: MatchState, max_candidates: int) -> list[DecisionItem]:
@@ -141,6 +201,11 @@ class ModelStage(Layer):
             return confidence >= self.cfg.threshold
         return level_ok
 
+    def indistinguishable(self, item: DecisionItem) -> bool:
+        """Two or more candidates and no evidence that favours one: a coin toss, not a decision."""
+        s = sorted(item.scores.values(), reverse=True)
+        return len(s) >= 2 and s[0] - s[1] < self.cfg.indistinguishable_margin
+
     def run(self, state: MatchState) -> None:
         calls, spent, errors = 0, 0.0, 0
         groups = _combination_groups(state)
@@ -150,6 +215,10 @@ class ModelStage(Layer):
             # Earlier decisions in this stage may have claimed some candidates: ask about what's left.
             item = build_item(state, state.by_id[planned.bank_id], self.cfg.max_candidates, groups=groups)
             if item is None:
+                continue
+            if self.cfg.skip_indistinguishable and self.indistinguishable(item):
+                state.usage.append({"stage": self.name, "bank_id": item.bank_id, "outcome": "indistinguishable",
+                                    "input_tokens": 0, "output_tokens": 0, "latency_s": 0.0, "cost_usd": 0.0})
                 continue
             if self.cfg.max_calls is not None and calls >= self.cfg.max_calls:
                 state.usage.append({"stage": self.name, "bank_id": item.bank_id, "outcome": "over_budget",
