@@ -118,6 +118,17 @@ def run_one(config_path: str, data: Path, minutes_per_item: float) -> tuple[dict
     return row, detail
 
 
+def write_outputs(rows: list[dict], out: Path, minutes_per_item: float) -> None:
+    if not rows:
+        return
+    header = list(dict.fromkeys(k for r in rows for k in r))
+    with open(out / "results.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=header)
+        w.writeheader()
+        w.writerows(rows)
+    (out / "summary.md").write_text(summarize(rows, minutes_per_item))
+
+
 def summarize(rows: list[dict], minutes_per_item: float) -> str:
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for r in rows:
@@ -171,25 +182,30 @@ def main() -> None:
     out = Path(args.out or ROOT / "benchmarks/results" / datetime.now().strftime("%Y%m%d-%H%M%S"))
     (out / "runs").mkdir(parents=True, exist_ok=True)
     data_dir = Path(args.data_dir)
-    rows = []
+    rows, failed = [], []
     jobs = [(c, p, n, s) for p in args.profiles for n in args.events for s in args.seeds for c in args.configs]
     for i, (cfg, profile, events, seed) in enumerate(jobs, 1):
         data = dataset(profile, events, seed, data_dir)
         print(f"[{i}/{len(jobs)}] {Path(cfg).stem} on {data.name} ...", flush=True)
-        row, detail = run_one(cfg, data, args.minutes_per_item)
+        try:
+            row, detail = run_one(cfg, data, args.minutes_per_item)
+        except Exception as e:   # one failed run (a model server hiccup) shouldn't sink the rest
+            print(f"      FAILED: {type(e).__name__}: {str(e)[:200]}", flush=True)
+            failed.append({"config": Path(cfg).stem, "dataset": data.name,
+                           "error": f"{type(e).__name__}: {str(e)[:500]}"})
+            (out / "failed.json").write_text(json.dumps(failed, indent=1))
+            continue
         rows.append(row)
+        write_outputs(rows, out, args.minutes_per_item)   # keep partial results if the run is stopped
         (out / "runs" / f"{Path(cfg).stem}__{data.name}.json").write_text(json.dumps(detail, indent=1, default=str))
         print(f"      precision {row['precision']:.2%}  recall {row['recall_all']:.2%}  "
               f"for a person {row['items_for_person']:,}  cost ${row['cost_usd']:.4f}  "
               f"est. {row['est_total_seconds']:,.1f}s", flush=True)
 
-    header = list(dict.fromkeys(k for r in rows for k in r))
-    with open(out / "results.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=header)
-        w.writeheader()
-        w.writerows(rows)
-    (out / "summary.md").write_text(summarize(rows, args.minutes_per_item))
+    write_outputs(rows, out, args.minutes_per_item)
     print(f"\nWrote {out}/results.csv and summary.md")
+    if failed:
+        print(f"{len(failed)} run(s) failed; see {out}/failed.json")
 
 
 if __name__ == "__main__":

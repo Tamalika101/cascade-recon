@@ -228,3 +228,34 @@ def test_benchmark_runner_end_to_end(tmp_path):
     base = next(r for r in rows if r["simulated"] == "False")
     assert int(sim["items_for_person"]) <= int(base["items_for_person"])
     assert "*sim*" in (out / "summary.md").read_text()
+
+
+# --- a model server that never answers --------------------------------------------------
+
+
+class SilentHandler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_POST(self):
+        self.rfile.read(int(self.headers["Content-Length"]))
+        import time
+        time.sleep(3)          # longer than the client's timeout; never replies in time
+
+
+def test_ollama_chat_caps_reply_length(fake_server):
+    FakeHandler.requests.clear()
+    OllamaChat(base_url=fake_server, max_tokens=150).decide(item())
+    _, body, _ = FakeHandler.requests[-1]
+    assert body["options"]["num_predict"] == 150
+    assert body["think"] is False
+
+
+def test_timeout_becomes_a_provider_error_not_a_crash():
+    server = HTTPServer(("127.0.0.1", 0), SilentHandler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with pytest.raises(ProviderError, match="no answer within 1s"):
+            OllamaChat(base_url=f"http://127.0.0.1:{server.server_port}", timeout_s=1).decide(item())
+    finally:
+        server.shutdown()

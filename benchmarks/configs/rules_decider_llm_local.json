@@ -11,7 +11,7 @@
     {
       "kind": "llm", "provider": "ollama", "model": "qwen3.5:9b",
       "accept_confidence": ["high"], "max_candidates": 4, "max_calls": 2000,
-      "price_in_per_mtok": 0.10, "price_out_per_mtok": 0.40, "timeout_s": 300
+      "price_in_per_mtok": 0.10, "price_out_per_mtok": 0.40, "timeout_s": 120, "max_tokens": 200
     }
   ]
 }

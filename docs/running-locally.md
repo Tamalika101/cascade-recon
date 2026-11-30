@@ -50,6 +50,12 @@ Tested on an Apple-silicon Mac with 16 GB of memory.
      --funnel benchmarks/configs/rules_decider_llm_local.json
    ```
 
+If a run fails with a timeout, test the model on its own first (it should answer in a few seconds):
+
+```bash
+time curl -s http://localhost:11434/api/chat -d '{"model":"qwen3.5:9b","stream":false,"format":"json","think":false,"options":{"num_predict":200,"temperature":0},"messages":[{"role":"user","content":"Reply with JSON: {\"choice\":\"A\",\"confidence\":\"high\",\"reason\":\"test\"}"}]}'
+```
+
 With 16 GB of memory, Ollama swaps the two models in and out, so a run that uses both is slower than either alone. 32 GB holds both.
 
 ### On a server or EC2
@@ -83,7 +89,8 @@ A provider is a small class in `cascade_recon/ai.py` that turns a question into 
      "price_in_per_mtok": 0.05, "price_out_per_mtok": 0.05},
     {"kind": "llm", "provider": "ollama", "model": "qwen3.5:9b",
      "accept_confidence": ["high"], "max_calls": 2000,
-     "price_in_per_mtok": 0.10, "price_out_per_mtok": 0.40, "timeout_s": 300}
+     "price_in_per_mtok": 0.10, "price_out_per_mtok": 0.40,
+     "timeout_s": 120, "max_tokens": 200}
   ]
 }
 ```
@@ -101,7 +108,8 @@ A provider is a small class in `cascade_recon/ai.py` that turns a question into 
 | `max_consecutive_errors` | stage | Stop the stage after this many failed calls in a row |
 | `price_in_per_mtok`, `price_out_per_mtok` | stage | Dollars per million tokens, used for cost figures |
 | `name` | stage | Label in results; needed if two stages share a kind |
-| `base_url`, `timeout_s`, `think` | stage | Provider settings |
+| `base_url`, `timeout_s`, `think` | stage | Provider settings. A call that takes longer than `timeout_s` counts as an error |
+| `max_tokens` | llm | Longest reply allowed (default 200). Keeps a model from rambling, or emitting endless whitespace in JSON mode, until it times out |
 
 Keys starting with `_` are comments.
 

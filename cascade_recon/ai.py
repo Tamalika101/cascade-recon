@@ -77,6 +77,8 @@ def _post(url: str, body: dict, headers: dict | None = None, timeout: float = 12
         raise ProviderError(f"{url} returned HTTP {e.code}: {detail}") from e
     except urllib.error.URLError as e:
         raise ProviderError(f"Can't reach {url} ({e.reason}). Is the model server running?") from e
+    except (TimeoutError, OSError) as e:      # socket timeouts and dropped connections
+        raise ProviderError(f"{url} gave no answer within {timeout:.0f}s ({type(e).__name__})") from e
 
 
 # ---------------------------------------------------------------------------
@@ -173,14 +175,17 @@ class OllamaChat:
     """A local chat model in Ollama (e.g. qwen3.5:9b): POST /api/chat with JSON output."""
 
     def __init__(self, model: str = "qwen3.5:9b", base_url: str = "http://localhost:11434",
-                 timeout_s: float = 300, think: bool = False, temperature: float = 0.0):
+                 timeout_s: float = 120, think: bool = False, temperature: float = 0.0,
+                 max_tokens: int = 200):
         self.model, self.base_url, self.timeout = model, base_url.rstrip("/"), timeout_s
-        self.think, self.temperature = think, temperature
+        self.think, self.temperature, self.max_tokens = think, temperature, max_tokens
 
     def decide(self, item: DecisionItem) -> Decision:
         user = llm_user_prompt(item)
         body = {"model": self.model, "stream": False, "format": "json", "think": self.think,
-                "options": {"temperature": self.temperature},
+                # num_predict caps the reply. The answer is a short JSON object; without a cap a
+                # model can keep emitting whitespace (or thinking) until the request times out.
+                "options": {"temperature": self.temperature, "num_predict": self.max_tokens},
                 "messages": [{"role": "system", "content": LLM_SYSTEM}, {"role": "user", "content": user}]}
         t0 = time.perf_counter()
         resp = _post(f"{self.base_url}/api/chat", body, timeout=self.timeout)
@@ -268,7 +273,8 @@ def make_provider(spec: dict, oracle: Callable[[DecisionItem], str] | None = Non
     if kind == "decider" and provider == "ollama":
         return OllamaDecider(spec.get("model", "strands-decider"), **common)
     if kind == "llm" and provider == "ollama":
-        return OllamaChat(spec.get("model", "qwen3.5:9b"), think=spec.get("think", False), **common)
+        return OllamaChat(spec.get("model", "qwen3.5:9b"), think=spec.get("think", False),
+                          max_tokens=spec.get("max_tokens", 200), **common)
     if kind == "llm" and provider == "anthropic":
         return AnthropicChat(spec.get("model", "claude-haiku-5-5"), **common)
     raise ValueError(f"No provider {provider!r} for a {kind!r} stage")
