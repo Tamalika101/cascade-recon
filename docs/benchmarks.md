@@ -102,9 +102,25 @@ Replaying Qwen's answers against the answer key showed every wrong match came fr
 
 Raw results (`results.csv`, `summary.md`, one JSON per run) stay with the benchmark output on the machine that ran it.
 
-### Large-scale run with local models
+### Local models: 10,000-event months
 
-Not run yet. A realistic 10,000-event month sends about 1,100 lines to the LLM, about 30 minutes per configuration that uses it.
+Three realistic months at 10,000 events (seeds 1–3), same machine and models, decision model at 0.7. Run on 30 November 2026.
+
+| Configuration | Precision | Recall (all) | Items for a person | Model time per month | Cost / 1k lines (hosted-equivalent) |
+|---|---|---|---|---|---|
+| Rules only | 100.00% | 76.1% ± 0.4% | 5,041 ± 55 | none | $0 |
+| Rules + decision model | 98.95% ± 0.37% | 78.6% ± 0.6% | 4,491 ± 47 | 51 s | $0.0003 |
+| Rules + Qwen | 98.21% ± 0.25% | 80.8% ± 0.4% | 4,005 ± 30 | 17 min | $0.0015 |
+| Rules + decision model + Qwen | 98.18% ± 0.39% | 80.9% ± 0.5% | 3,985 ± 11 | 12 min | $0.0012 |
+
+**In a busy month the models made wrong matches again.** Replaying every model answer against the answer key found two causes, both from density, not from the models' reading:
+
+- **Coincidental groups.** With about 19,000 open lines, unrelated entries add up to a deposit's total surprisingly often. The rules refuse those groups, but they were still offered to the models, which accepted them: of the groups Qwen accepted, 99 were wrong and 72 right. The item-count clue didn't protect it, because a coincidental five-entry group still "matches" a bank line saying 5 items.
+- **Knock-on errors.** Each wrong group used up ledger entries that belonged to other lines, often one of a pair of look-alike payments. That left the other twin looking like a lone, obvious candidate, which the models then matched wrongly.
+
+**Fix (in the code now, not yet re-run):** a group the rules couldn't prove is only offered to a model when the bank line states its item count, the group has exactly that many entries, and every member's amount is unique in the ledger. Every real grouped deposit in both sizes met all three; most coincidental ones didn't. Replaying the same answers with the fix: Qwen's wrong matches fall from 146 to 16 across the three months and the decision model's from 66 to 6, with every correct group kept. The 1,000-event results are unchanged.
+
+**Still open:** most of the remaining wrong matches are lone candidates whose amount appears more than once in the ledger, with generic bank text ("MOBILE DEPOSIT"). Requiring a text clue in that case would remove them, at the cost of some correct matches. To be decided after the re-run.
 
 ## Running the benchmark
 

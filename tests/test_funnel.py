@@ -295,3 +295,14 @@ def test_named_payee_is_distinguishable_and_asked():
     stage = ModelStage(StageConfig("llm"), prov)
     r = run_matching(bank, ledger, cfg, period_end=D0 + timedelta(days=30), extra_layers=[stage])
     assert prov.calls == 1
+
+
+def test_groups_need_a_matching_item_count_and_unique_amounts():
+    from cascade_recon.model_stages import group_is_offerable
+    dep = txn("bank", 1, 2, 300.00, "DEPOSIT 2 ITEMS")
+    a, b = txn("ledger", 1, 0, 100.10, "Payment received - Acme"), txn("ledger", 2, 0, 199.90, "Payment received - Fox")
+    counts = {a.amount_cents: 1, b.amount_cents: 1}
+    assert group_is_offerable(dep, [a, b], counts)
+    assert not group_is_offerable(txn("bank", 2, 2, 300.00, "DEPOSIT"), [a, b], counts)       # no count
+    assert not group_is_offerable(txn("bank", 3, 2, 300.00, "DEPOSIT 3 ITEMS"), [a, b], counts)  # wrong count
+    assert not group_is_offerable(dep, [a, b], {a.amount_cents: 2, b.amount_cents: 1})     # repeated amount

@@ -114,6 +114,35 @@ def evidence(b: Transaction, opt: list[Transaction]) -> tuple[list[str], float]:
     return clues[:4], strength
 
 
+def _amount_counts(state: MatchState) -> dict[int, int]:
+    counts = getattr(state, "_ledger_amount_counts", None)
+    if counts is None:
+        counts = {}
+        for l in state.ledger:
+            counts[l.amount_cents] = counts.get(l.amount_cents, 0) + 1
+        state._ledger_amount_counts = counts     # type: ignore[attr-defined]
+    return counts
+
+
+ITEM_COUNT = re.compile(r"\b(\d+)\s*ITEMS?\b")
+
+
+def group_is_offerable(b: Transaction, group: list[Transaction], ledger_counts: dict[int, int]) -> bool:
+    """Only let a model judge a group the rules couldn't prove if it carries independent proof.
+
+    In a busy month, unrelated entries add up to a deposit by coincidence surprisingly often,
+    and a model can't check a sum any better than the rules can. In the 10,000-event
+    benchmark half the groups models accepted were coincidences. Real grouped deposits had
+    two things those lacked: the bank line states how many items it holds and the group has
+    exactly that many, and every member's amount is unique in the ledger (a repeated amount,
+    such as a $99 plan or one of a pair of look-alike payments, can be swapped for its twin).
+    """
+    m = ITEM_COUNT.search(b.description.upper())
+    if not m or int(m.group(1)) != len(group):
+        return False
+    return all(ledger_counts.get(l.amount_cents, 0) == 1 for l in group)
+
+
 def _combination_groups(state: MatchState) -> dict[str, list[list[str]]]:
     groups: dict[str, list[list[str]]] = {}
     for s in state.suggestions:
@@ -143,7 +172,9 @@ def build_item(state: MatchState, b: Transaction, max_candidates: int,
     options: list[list[Transaction]] = [[l] for l in singles]
     for ids in groups.get(b.id, []):
         if all(i in state.unmatched for i in ids):
-            options.append([state.by_id[i] for i in ids])
+            group = [state.by_id[i] for i in ids]
+            if group_is_offerable(b, group, _amount_counts(state)):
+                options.append(group)
     options = options[:max_candidates]
     if not options:
         return None

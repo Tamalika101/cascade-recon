@@ -1,0 +1,990 @@
+Date,Entry ID,Account,Memo,Amount,Reference
+2026-11-01,JE-10001,Contract Labor,Contractor payment - Noah Nguyen,-2200.00,
+2026-11-01,JE-10002,Membership Revenue,Membership - Zara Ali $149 plan,149.00,
+2026-11-01,JE-10003,Sales Returns,Refund - Acme Corp,-722.82,
+2026-11-01,JE-10004,Sales Returns,Refund - Granite Peak Co,-188.98,
+2026-11-01,JE-10005,Accounts Receivable,Payment received - Juniper Events INV-1135,3519.49,
+2026-11-01,JE-10006,Accounts Receivable,Payment received - Brightline Studio INV-1137,1202.64,
+2026-11-01,JE-10007,Rent Expense,Rent - Bayview Properties Nov 2026,-3893.90,ACH-VTGPP3
+2026-11-01,JE-10008,Software Subscriptions,Dropbox subscription,-80.73,
+2026-11-01,JE-10009,Merchant Settlements,Square settlement,446.51,
+2026-11-01,JE-10010,Accounts Payable,Bill payment - Staples BILL-612,-4247.95,ACH-BUM7B4
+2026-11-01,JE-10011,Accounts Payable,Bill payment - Office Depot BILL-635,-4877.66,ACH-A7NLLU
+2026-11-01,JE-10012,Merchant Settlements,Square settlement,1104.04,
+2026-11-01,JE-10013,Software Subscriptions,Slack subscription,-157.10,
+2026-11-01,JE-10014,Accounts Payable,Bill payment - Grainger BILL-670,-4839.93,ACH-O4Q5A7
+2026-11-01,JE-10015,Merchant Settlements,Square settlement,1638.49,STL-ACJ4RU
+2026-11-01,JE-10016,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1277,3571.25,INV-1277
+2026-11-01,JE-10017,Merchant Settlements,Square settlement,1336.27,
+2026-11-01,JE-10018,Merchant Settlements,Square settlement,484.75,STL-YHH0VU
+2026-11-01,JE-10019,Merchant Settlements,Square settlement,872.95,
+2026-11-01,JE-10020,Merchant Settlements,Square settlement,660.21,
+2026-11-01,JE-10021,Software Subscriptions,Canva subscription,-373.37,
+2026-11-01,JE-10022,Accounts Receivable,Payment received - Delta Logistics INV-1302,818.25,WIRE-I1NRES
+2026-11-01,JE-10023,Software Subscriptions,Slack subscription,-308.14,POS-37736T
+2026-11-01,JE-10024,Accounts Payable,Bill payment - Office Depot BILL-719,-4413.84,BILL-719
+2026-11-01,JE-10025,Accounts Receivable,Payment received - Ironwood Fitness INV-1325,1672.83,INV-1325
+2026-11-01,JE-10026,Accounts Receivable,Payment received - Granite Peak Co INV-1328,3798.56,WIRE-92EONL
+2026-11-01,JE-10027,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-725,-698.87,BILL-725
+2026-11-01,JE-10028,Software Subscriptions,Adobe subscription,-331.53,POS-IUO02A
+2026-11-01,JE-10029,Merchant Settlements,Square settlement,1417.71,
+2026-11-01,JE-10030,Accounts Payable,Bill payment - Office Depot BILL-635,-4877.66,ACH-A7NLLU
+2026-11-01,JE-10031,Accounts Receivable,Payment received - Delta Logistics INV-1302,818.25,WIRE-I1NRES
+2026-11-02,JE-10032,Contract Labor,Contractor payment - Noah Patel,-2200.00,
+2026-11-02,JE-10033,Membership Revenue,Membership - Fatima Lopez $149 plan,149.00,
+2026-11-02,JE-10034,Accounts Payable,Bill payment - Uline BILL-571,-3203.84,
+2026-11-02,JE-10035,Merchant Settlements,Square settlement,323.47,
+2026-11-02,JE-10036,Merchant Settlements,Square settlement,953.35,
+2026-11-02,JE-10037,Merchant Settlements,Square settlement,1536.77,
+2026-11-02,JE-10038,Accounts Payable,Bill payment - Uline BILL-574,-2870.42,BILL-574
+2026-11-02,JE-10039,Accounts Payable,Bill payment - Uline BILL-575,-4502.64,BILL-575
+2026-11-02,JE-10040,Accounts Receivable,Payment received - Granite Peak Co INV-1149,2535.15,ACH-LNVVGQ
+2026-11-02,JE-10041,Merchant Settlements,Square settlement,1791.08,STL-WWR652
+2026-11-02,JE-10042,Accounts Payable,Bill payment - Staples BILL-602,-2803.31,ACH-HF1OEU
+2026-11-02,JE-10043,Merchant Settlements,Square settlement,842.55,
+2026-11-02,JE-10044,Merchant Settlements,Square settlement,905.38,
+2026-11-02,JE-10045,Accounts Payable,Bill payment - Uline BILL-631,-1063.42,BILL-631
+2026-11-02,JE-10046,Accounts Receivable,Payment received - Ironwood Fitness INV-1226,649.58,INV-1226
+2026-11-02,JE-10047,Accounts Receivable,Payment received - Juniper Events INV-1248,3146.17,WIRE-3OK3HA
+2026-11-02,JE-10048,Accounts Payable,Bill payment - Office Depot BILL-643,-4715.20,BILL-643
+2026-11-02,JE-10049,Software Subscriptions,Slack subscription,-206.96,
+2026-11-02,JE-10050,Merchant Settlements,Square settlement,1239.78,STL-BU4Z4D
+2026-11-02,JE-10051,Accounts Payable,Bill payment - Grainger BILL-665,-1943.07,BILL-665
+2026-11-02,JE-10052,Accounts Receivable,Payment received - Juniper Events INV-1276,3503.91,INV-1276
+2026-11-02,JE-10053,Merchant Settlements,Square settlement,1232.04,
+2026-11-02,JE-10054,Merchant Settlements,Square settlement,1330.35,
+2026-11-02,JE-10055,Merchant Settlements,Square settlement,1236.32,
+2026-11-02,JE-10056,Accounts Receivable,Payment received - Evergreen Dental INV-1306,2362.16,INV-1306
+2026-11-02,JE-10057,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1313,2738.45,INV-1313
+2026-11-02,JE-10058,Merchant Settlements,Square settlement,413.58,STL-XQO3YT
+2026-11-02,JE-10059,Accounts Payable,Bill payment - Sysco BILL-729,-1515.10,ACH-4Z5QMC
+2026-11-02,JE-10060,Software Subscriptions,Slack subscription,-420.82,
+2026-11-02,JE-10061,Accounts Receivable,Payment received - Granite Peak Co INV-1149,2535.15,ACH-LNVVGQ
+2026-11-03,JE-10062,Contract Labor,Contractor payment - Raj Okafor,-1450.00,
+2026-11-03,JE-10063,Contract Labor,Contractor payment - Maria Rossi,-2850.00,
+2026-11-03,JE-10064,Contract Labor,Contractor payment - Sofia Patel,-250.00,
+2026-11-03,JE-10065,Contract Labor,Contractor payment - Noah Brown,-450.00,
+2026-11-03,JE-10066,Merchant Settlements,Square settlement,1226.18,
+2026-11-03,JE-10067,Accounts Receivable,Payment received - Evergreen Dental INV-1148,1092.47,INV-1148
+2026-11-03,JE-10068,Accounts Receivable,Payment received - Acme Corp INV-1158,1340.62,ACH-XLEIV7
+2026-11-03,JE-10069,Merchant Settlements,Square settlement,1142.82,
+2026-11-03,JE-10070,Accounts Receivable,Payment received - Ironwood Fitness INV-1167,2642.55,WIRE-MOEYC4
+2026-11-03,JE-10071,Software Subscriptions,Mailchimp subscription,-283.06,
+2026-11-03,JE-10072,Accounts Receivable,Payment received - Brightline Studio INV-1186,3790.92,INV-1186
+2026-11-03,JE-10073,Merchant Settlements,Square settlement,253.69,
+2026-11-03,JE-10074,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-604,-4752.73,BILL-604
+2026-11-03,JE-10075,Accounts Payable,Bill payment - Uline BILL-606,-4760.48,BILL-606
+2026-11-03,JE-10076,Merchant Settlements,Square settlement,162.71,
+2026-11-03,JE-10077,Accounts Payable,Bill payment - Office Depot BILL-609,-1298.40,BILL-609
+2026-11-03,JE-10078,Software Subscriptions,QuickBooks Online subscription,-163.19,POS-3JMTLH
+2026-11-03,JE-10079,Accounts Payable,Bill payment - Grainger BILL-616,-1994.73,ACH-XG0IXB
+2026-11-03,JE-10080,Merchant Settlements,Square settlement,1783.82,
+2026-11-03,JE-10081,Accounts Receivable,Payment received - Delta Logistics INV-1214,3267.99,
+2026-11-03,JE-10082,Merchant Settlements,Square settlement,1278.91,
+2026-11-03,JE-10083,Accounts Payable,Bill payment - FedEx BILL-628,-4547.87,BILL-628
+2026-11-03,JE-10084,Merchant Settlements,Square settlement,571.96,
+2026-11-03,JE-10085,Accounts Receivable,Payment received - Ironwood Fitness INV-1253,2200.58,WIRE-AMWJER
+2026-11-03,JE-10086,Merchant Settlements,Square settlement,1531.03,STL-EQTB4G
+2026-11-03,JE-10087,Software Subscriptions,Canva subscription,-86.36,
+2026-11-03,JE-10088,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-676,-4483.06,BILL-676
+2026-11-03,JE-10089,Accounts Payable,Bill payment - Grainger BILL-681,-2718.53,BILL-681
+2026-11-03,JE-10090,Accounts Receivable,Payment received - Acme Corp INV-1289,1491.43,INV-1289
+2026-11-03,JE-10091,Accounts Payable,Bill payment - Office Depot BILL-702,-2623.11,ACH-SS5I60
+2026-11-03,JE-10092,Accounts Payable,Bill payment - Sysco BILL-710,-2377.93,BILL-710
+2026-11-03,JE-10093,Accounts Payable,Bill payment - FedEx BILL-715,-3218.83,BILL-715
+2026-11-03,JE-10094,Merchant Settlements,Square settlement,688.64,
+2026-11-03,JE-10095,Software Subscriptions,Dropbox subscription,-88.23,
+2026-11-03,JE-10096,Merchant Settlements,Square settlement,1341.45,
+2026-11-03,JE-10097,Accounts Receivable,Payment received - Juniper Events INV-1333,1913.28,WIRE-X9ZJFF
+2026-11-04,JE-10098,Contract Labor,Contractor payment - Diego Kim,-250.00,
+2026-11-04,JE-10099,Contract Labor,Contractor payment - Sofia Murphy,-650.00,
+2026-11-04,JE-10100,Accounts Receivable,Payment received - Ironwood Fitness INV-1079,1082.08,INV-1079
+2026-11-04,JE-10101,Accounts Receivable,Payment received - Ironwood Fitness INV-1115,3136.97,INV-1115
+2026-11-04,JE-10102,Accounts Payable,Bill payment - Uline BILL-569,-1913.76,
+2026-11-04,JE-10103,Merchant Settlements,Square settlement,833.34,
+2026-11-04,JE-10104,Merchant Settlements,Square settlement,1146.87,
+2026-11-04,JE-10105,Merchant Settlements,Square settlement,1078.71,
+2026-11-04,JE-10106,Accounts Receivable,Payment received - Ironwood Fitness INV-1160,3603.17,ACH-P1T5L8
+2026-11-04,JE-10107,Accounts Receivable,Payment received - Ironwood Fitness INV-1179,3167.97,WIRE-F897HB
+2026-11-04,JE-10108,Software Subscriptions,Zoom subscription,-149.62,
+2026-11-04,JE-10109,Accounts Receivable,Payment received - Foxglove Bakery INV-1202,3143.70,INV-1202
+2026-11-04,JE-10110,Accounts Receivable,Payment received - Foxglove Bakery INV-1203,1342.80,ACH-266YXF
+2026-11-04,JE-10111,Software Subscriptions,Canva subscription,-72.30,
+2026-11-04,JE-10112,Merchant Settlements,Square settlement,917.96,
+2026-11-04,JE-10113,Accounts Receivable,Payment received - Foxglove Bakery INV-1228,1565.73,ACH-OACEK3
+2026-11-04,JE-10114,Accounts Receivable,Payment received - Juniper Events INV-1242,1916.85,INV-1242
+2026-11-04,JE-10115,Accounts Receivable,Payment received - Granite Peak Co INV-1246,3483.84,ACH-G0O4RI
+2026-11-04,JE-10116,Accounts Receivable,Payment received - Acme Corp INV-1249,549.19,
+2026-11-04,JE-10117,Merchant Settlements,Square settlement,182.04,STL-6NA1A3
+2026-11-04,JE-10118,Software Subscriptions,Dropbox subscription,-207.89,
+2026-11-04,JE-10119,Merchant Settlements,Square settlement,1121.39,STL-EBRJ2V
+2026-11-04,JE-10120,Software Subscriptions,Google Workspace subscription,-307.65,POS-1JI07G
+2026-11-04,JE-10121,Merchant Settlements,Square settlement,187.69,
+2026-11-04,JE-10122,Accounts Receivable,Payment received - Granite Peak Co INV-1246,3483.84,ACH-G0O4RI
+2026-11-05,JE-10123,Contract Labor,Contractor payment - Aisha Haddad,-2850.00,
+2026-11-05,JE-10124,Contract Labor,Contractor payment - James Khan,-2200.00,
+2026-11-05,JE-10125,Contract Labor,Contractor payment - Liam Kim,-2200.00,
+2026-11-05,JE-10126,Contract Labor,Contractor payment - Liam Mensah,-450.00,
+2026-11-05,JE-10127,Contract Labor,Contractor payment - Lena Kim,-450.00,
+2026-11-05,JE-10128,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-561,-1806.65,
+2026-11-05,JE-10129,Accounts Payable,Bill payment - Office Depot BILL-563,-837.86,
+2026-11-05,JE-10130,Accounts Receivable,Payment received - Juniper Events INV-1076,1281.64,INV-1076
+2026-11-05,JE-10131,Accounts Receivable,Payment received - Delta Logistics INV-1077,2511.52,INV-1077
+2026-11-05,JE-10132,Accounts Receivable,Payment received - Brightline Studio INV-1078,459.79,INV-1078
+2026-11-05,JE-10133,Accounts Receivable,Payment received - Foxglove Bakery INV-1087,2096.20,INV-1087
+2026-11-05,JE-10134,Accounts Receivable,Payment received - Granite Peak Co INV-1088,678.50,INV-1088
+2026-11-05,JE-10135,Accounts Receivable,Payment received - Brightline Studio INV-1089,2872.61,INV-1089
+2026-11-05,JE-10136,Accounts Receivable,Payment received - Granite Peak Co INV-1090,1851.51,INV-1090
+2026-11-05,JE-10137,Accounts Receivable,Payment received - Acme Corp INV-1091,383.00,INV-1091
+2026-11-05,JE-10138,Accounts Receivable,Payment received - Foxglove Bakery INV-1111,1787.10,INV-1111
+2026-11-05,JE-10139,Accounts Receivable,Payment received - Ironwood Fitness INV-1112,881.87,INV-1112
+2026-11-05,JE-10140,Accounts Payable,Bill payment - Comcast Business BILL-580,-1389.26,ACH-D1XT24
+2026-11-05,JE-10141,Accounts Receivable,Payment received - Juniper Events INV-1169,2817.70,ACH-F6JMDL
+2026-11-05,JE-10142,Software Subscriptions,Dropbox subscription,-286.08,POS-HU2IIN
+2026-11-05,JE-10143,Accounts Payable,Bill payment - FedEx BILL-592,-4487.00,BILL-592
+2026-11-05,JE-10144,Accounts Receivable,Payment received - Delta Logistics INV-1173,6206.04,INV-1173
+2026-11-05,JE-10145,Merchant Settlements,Square settlement,1575.52,
+2026-11-05,JE-10146,Merchant Settlements,Square settlement,313.10,
+2026-11-05,JE-10147,Merchant Settlements,Square settlement,1602.13,
+2026-11-05,JE-10148,Accounts Payable,Bill payment - Staples BILL-614,-2403.05,ACH-PQSDXZ
+2026-11-05,JE-10149,Accounts Payable,Bill payment - Grainger BILL-620,-4616.26,BILL-620
+2026-11-05,JE-10150,Accounts Payable,Bill payment - Sysco BILL-626,-221.12,
+2026-11-05,JE-10151,Merchant Settlements,Square settlement,806.07,
+2026-11-05,JE-10152,Merchant Settlements,Square settlement,962.16,STL-3IVG3U
+2026-11-05,JE-10153,Merchant Settlements,Square settlement,835.81,
+2026-11-05,JE-10154,Accounts Receivable,Payment received - Delta Logistics INV-1234,2993.52,INV-1234
+2026-11-05,JE-10155,Software Subscriptions,Zoom subscription,-97.42,
+2026-11-05,JE-10156,Accounts Receivable,Payment received - Acme Corp INV-1255,894.71,
+2026-11-05,JE-10157,Software Subscriptions,Slack subscription,-188.59,
+2026-11-05,JE-10158,Accounts Receivable,Payment received - Acme Corp INV-1270,1826.18,
+2026-11-05,JE-10159,Accounts Payable,Bill payment - Uline BILL-673,-2052.81,BILL-673
+2026-11-05,JE-10160,Accounts Receivable,Payment received - Granite Peak Co INV-1283,852.78,INV-1283
+2026-11-05,JE-10161,Merchant Settlements,Square settlement,1644.61,
+2026-11-05,JE-10162,Accounts Receivable,Payment received - Brightline Studio INV-1312,952.90,INV-1312
+2026-11-05,JE-10163,Accounts Payable,Bill payment - Sysco BILL-714,-3089.65,ACH-HA57BU
+2026-11-05,JE-10164,Software Subscriptions,Zoom subscription,-208.51,
+2026-11-05,JE-10165,Accounts Payable,Bill payment - FedEx BILL-716,-1749.11,BILL-716
+2026-11-05,JE-10166,Accounts Payable,Bill payment - Office Depot BILL-732,-4655.55,BILL-732
+2026-11-05,JE-10167,Merchant Settlements,Square settlement,1085.62,
+2026-11-05,JE-10168,Merchant Settlements,Square settlement,668.27,STL-FR289Z
+2026-11-05,JE-10169,Software Subscriptions,Dropbox subscription,-286.08,POS-HU2IIN
+2026-11-06,JE-10170,Contract Labor,Contractor payment - Diego Silva,-1450.00,
+2026-11-06,JE-10171,Contract Labor,Contractor payment - Lena Garcia,-1800.00,
+2026-11-06,JE-10172,Contract Labor,Contractor payment - James Smith,-450.00,
+2026-11-06,JE-10173,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-562,-1806.65,
+2026-11-06,JE-10174,Accounts Payable,Bill payment - Office Depot BILL-564,-837.86,
+2026-11-06,JE-10175,Accounts Receivable,Payment received - Juniper Events INV-1070,2345.59,INV-1070
+2026-11-06,JE-10176,Accounts Receivable,Payment received - Brightline Studio INV-1119,3654.91,INV-1119
+2026-11-06,JE-10177,Accounts Receivable,Payment received - Acme Corp INV-1130,1870.13,
+2026-11-06,JE-10178,Sales Returns,Refund - Harbor Health,-353.25,
+2026-11-06,JE-10179,Accounts Receivable,Payment received - Ironwood Fitness INV-1151,1906.55,WIRE-4AHBRH
+2026-11-06,JE-10180,Software Subscriptions,QuickBooks Online subscription,-380.99,
+2026-11-06,JE-10181,Merchant Settlements,Square settlement,1559.64,
+2026-11-06,JE-10182,Software Subscriptions,Zoom subscription,-390.14,
+2026-11-06,JE-10183,Accounts Receivable,Payment received - Brightline Studio INV-1195,2784.38,
+2026-11-06,JE-10184,Accounts Receivable,Payment received - Granite Peak Co INV-1208,1216.36,
+2026-11-06,JE-10185,Software Subscriptions,QuickBooks Online subscription,-59.21,
+2026-11-06,JE-10186,Merchant Settlements,Square settlement,1459.26,
+2026-11-06,JE-10187,Accounts Receivable,Payment received - Acme Corp INV-1216,761.89,INV-1216
+2026-11-06,JE-10188,Accounts Payable,Bill payment - Grainger BILL-637,-3411.18,ACH-IWXJ06
+2026-11-06,JE-10189,Accounts Receivable,Payment received - Juniper Events INV-1245,2898.22,WIRE-A5NHRN
+2026-11-06,JE-10190,Accounts Receivable,Payment received - Acme Corp INV-1259,1225.06,WIRE-45HLLL
+2026-11-06,JE-10191,Merchant Settlements,Square settlement,5134.19,
+2026-11-06,JE-10192,Accounts Receivable,Payment received - Ironwood Fitness INV-1292,1370.32,WIRE-U8AORM
+2026-11-06,JE-10193,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1295,365.46,INV-1295
+2026-11-06,JE-10194,Accounts Payable,Bill payment - Uline BILL-697,-418.33,ACH-YK9F99
+2026-11-06,JE-10195,Software Subscriptions,QuickBooks Online subscription,-292.89,POS-BL6DHL
+2026-11-06,JE-10196,Merchant Settlements,Square settlement,1182.42,
+2026-11-06,JE-10197,Accounts Receivable,Payment received - Harbor Health INV-1315,1011.00,INV-1315
+2026-11-06,JE-10198,Merchant Settlements,Square settlement,1244.62,STL-6RSBAL
+2026-11-06,JE-10199,Merchant Settlements,Square settlement,1589.98,STL-DF98QJ
+2026-11-06,JE-10200,Software Subscriptions,Zoom subscription,-935.50,
+2026-11-06,JE-10201,Accounts Payable,Bill payment - Grainger BILL-728,-3710.60,BILL-728
+2026-11-06,JE-10202,Accounts Receivable,Payment received - Delta Logistics INV-1337,2289.95,INV-1337
+2026-11-06,JE-10203,Accounts Receivable,Payment received - Acme Corp INV-1259,1225.06,WIRE-45HLLL
+2026-11-06,JE-10204,Accounts Payable,Bill payment - Office Depot BILL-643,-4715.20,
+2026-11-07,JE-10205,Accounts Receivable,Payment received - Brightline Studio INV-1071,2281.70,INV-1071
+2026-11-07,JE-10206,Accounts Receivable,Payment received - Brightline Studio INV-1080,2313.94,INV-1080
+2026-11-07,JE-10207,Accounts Receivable,Payment received - Foxglove Bakery INV-1081,1500.98,INV-1081
+2026-11-07,JE-10208,Accounts Receivable,Payment received - Foxglove Bakery INV-1084,308.31,INV-1084
+2026-11-07,JE-10209,Accounts Receivable,Payment received - Harbor Health INV-1103,2074.28,INV-1103
+2026-11-07,JE-10210,Accounts Receivable,Payment received - Brightline Studio INV-1104,1077.08,INV-1104
+2026-11-07,JE-10211,Accounts Receivable,Payment received - Brightline Studio INV-1105,1888.47,INV-1105
+2026-11-07,JE-10212,Accounts Receivable,Payment received - Ironwood Fitness INV-1136,1355.52,
+2026-11-07,JE-10213,Merchant Settlements,Square settlement,1193.09,
+2026-11-07,JE-10214,Merchant Settlements,Square settlement,761.67,STL-NAEFL1
+2026-11-07,JE-10215,Accounts Receivable,Payment received - Delta Logistics INV-1168,2913.28,WIRE-9G65YJ
+2026-11-07,JE-10216,Accounts Receivable,Payment received - Brightline Studio INV-1176,1741.17,WIRE-Y1Z1MF
+2026-11-07,JE-10217,Accounts Receivable,Payment received - Harbor Health INV-1194,1224.66,WIRE-AZJWX3
+2026-11-07,JE-10218,Merchant Settlements,Square settlement,1583.24,
+2026-11-07,JE-10219,Accounts Payable,Bill payment - Uline BILL-617,-4288.35,
+2026-11-07,JE-10220,Merchant Settlements,Square settlement,512.62,STL-F3RQU4
+2026-11-07,JE-10221,Accounts Payable,Bill payment - Comcast Business BILL-624,-511.35,BILL-624
+2026-11-07,JE-10222,Software Subscriptions,Slack subscription,-254.59,
+2026-11-07,JE-10223,Accounts Payable,Bill payment - Grainger BILL-638,-2336.45,BILL-638
+2026-11-07,JE-10224,Merchant Settlements,Square settlement,1646.63,STL-0LKHCP
+2026-11-07,JE-10225,Merchant Settlements,Square settlement,1145.28,STL-M71J8X
+2026-11-07,JE-10226,Merchant Settlements,Square settlement,949.18,STL-NU73QA
+2026-11-07,JE-10227,Accounts Receivable,Payment received - Acme Corp INV-1279,2801.88,INV-1279
+2026-11-07,JE-10228,Accounts Payable,Bill payment - Grainger BILL-688,-193.56,BILL-688
+2026-11-07,JE-10229,Software Subscriptions,QuickBooks Online subscription,-40.57,POS-6I18W4
+2026-11-07,JE-10230,Merchant Settlements,Square settlement,645.09,
+2026-11-07,JE-10231,Merchant Settlements,Square settlement,922.24,STL-DEUFSN
+2026-11-07,JE-10232,Merchant Settlements,Square settlement,378.68,STL-8DGNQG
+2026-11-07,JE-10233,Accounts Payable,Bill payment - Comcast Business BILL-718,-4848.44,BILL-718
+2026-11-07,JE-10234,Accounts Payable,Bill payment - Staples BILL-721,-4378.87,BILL-721
+2026-11-07,JE-10235,Software Subscriptions,QuickBooks Online subscription,-382.53,POS-DM56WW
+2026-11-07,JE-10236,Merchant Settlements,Square settlement,965.94,STL-VE3O7K
+2026-11-07,JE-10237,Merchant Settlements,Square settlement,1323.17,
+2026-11-07,JE-10238,Accounts Receivable,Payment received - Juniper Events INV-1334,2468.95,INV-1334
+2026-11-07,JE-10239,Software Subscriptions,Canva subscription,-299.30,POS-3KHYK8
+2026-11-07,JE-10240,Accounts Payable,Bill payment - Office Depot BILL-719,-4413.84,
+2026-11-08,JE-10241,Contract Labor,Contractor payment - Zara Patel,-100.00,
+2026-11-08,JE-10242,Contract Labor,Contractor payment - Maria Silva,-1950.00,
+2026-11-08,JE-10243,Accounts Receivable,Payment received - Foxglove Bakery INV-1082,2799.33,INV-1082
+2026-11-08,JE-10244,Accounts Receivable,Payment received - Brightline Studio INV-1083,828.46,INV-1083
+2026-11-08,JE-10245,Accounts Receivable,Payment received - Brightline Studio INV-1101,378.15,INV-1101
+2026-11-08,JE-10246,Accounts Receivable,Payment received - Granite Peak Co INV-1102,1173.33,INV-1102
+2026-11-08,JE-10247,Merchant Settlements,Square settlement,423.09,
+2026-11-08,JE-10248,Software Subscriptions,Google Workspace subscription,-289.48,POS-MOK2RG
+2026-11-08,JE-10249,Merchant Settlements,Square settlement,271.85,
+2026-11-08,JE-10250,Merchant Settlements,Square settlement,669.65,STL-6ZTSBG
+2026-11-08,JE-10251,Accounts Receivable,Payment received - Juniper Events INV-1191,3115.36,INV-1191
+2026-11-08,JE-10252,Merchant Settlements,Square settlement,1535.95,
+2026-11-08,JE-10253,Merchant Settlements,Square settlement,852.10,
+2026-11-08,JE-10254,Software Subscriptions,Canva subscription,-249.07,
+2026-11-08,JE-10255,Merchant Settlements,Square settlement,200.71,
+2026-11-08,JE-10256,Accounts Receivable,Payment received - Foxglove Bakery INV-1236,2343.21,INV-1236
+2026-11-08,JE-10257,Accounts Receivable,Payment received - Juniper Events INV-1241,850.16,INV-1241
+2026-11-08,JE-10258,Accounts Payable,Bill payment - Grainger BILL-646,-4364.17,ACH-T3KQMB
+2026-11-08,JE-10259,Accounts Payable,Bill payment - Grainger BILL-650,-497.99,ACH-G2X4SP
+2026-11-08,JE-10260,Software Subscriptions,Adobe subscription,-30.56,
+2026-11-08,JE-10261,Merchant Settlements,Square settlement,1249.48,STL-8LTYQY
+2026-11-08,JE-10262,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1272,2978.28,WIRE-478I8C
+2026-11-08,JE-10263,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1282,3350.32,INV-1282
+2026-11-08,JE-10264,Merchant Settlements,Square settlement,1024.46,
+2026-11-08,JE-10265,Merchant Settlements,Square settlement,830.57,
+2026-11-08,JE-10266,Accounts Payable,Bill payment - Office Depot BILL-690,-1643.10,ACH-OKGJCD
+2026-11-08,JE-10267,Accounts Receivable,Payment received - Harbor Health INV-1309,3610.78,WIRE-8F5CUE
+2026-11-08,JE-10268,Merchant Settlements,Square settlement,418.23,
+2026-11-08,JE-10269,Accounts Receivable,Payment received - Foxglove Bakery INV-1331,2958.85,ACH-P4Y1K6
+2026-11-08,JE-10270,Accounts Receivable,Payment received - Juniper Events INV-1343,2240.71,INV-1343
+2026-11-08,JE-10271,Accounts Receivable,Payment received - Delta Logistics INV-1344,3427.73,WIRE-B0LGUR
+2026-11-09,JE-10272,Contract Labor,Contractor payment - Maria Tanaka,-100.00,
+2026-11-09,JE-10273,Contract Labor,Contractor payment - Grace Okafor,-2200.00,
+2026-11-09,JE-10274,Accounts Payable,Bill payment - FedEx BILL-557,-447.44,
+2026-11-09,JE-10275,Accounts Receivable,Payment received - Harbor Health INV-1074,2433.95,INV-1074
+2026-11-09,JE-10276,Accounts Receivable,Payment received - Granite Peak Co INV-1075,2485.48,INV-1075
+2026-11-09,JE-10277,Accounts Payable,Bill payment - Sysco BILL-565,-715.31,
+2026-11-09,JE-10278,Merchant Settlements,Square settlement,1572.72,
+2026-11-09,JE-10279,Accounts Payable,Bill payment - Office Depot BILL-582,-1216.93,ACH-8IYPCR
+2026-11-09,JE-10280,Accounts Payable,Bill payment - Staples BILL-591,-4475.87,BILL-591
+2026-11-09,JE-10281,Merchant Settlements,Square settlement,180.54,STL-ZFD97X
+2026-11-09,JE-10282,Merchant Settlements,Square settlement,288.49,STL-1CRE26
+2026-11-09,JE-10283,Merchant Settlements,Square settlement,1256.64,STL-8KNLQO
+2026-11-09,JE-10284,Accounts Payable,Bill payment - Uline BILL-611,-1273.44,BILL-611
+2026-11-09,JE-10285,Merchant Settlements,Square settlement,436.20,STL-83QC8W
+2026-11-09,JE-10286,Accounts Receivable,Payment received - Brightline Studio INV-1206,3573.44,ACH-P42OAT
+2026-11-09,JE-10287,Software Subscriptions,Google Workspace subscription,-207.70,
+2026-11-09,JE-10288,Merchant Settlements,Square settlement,513.84,
+2026-11-09,JE-10289,Software Subscriptions,Google Workspace subscription,-179.78,
+2026-11-09,JE-10290,Software Subscriptions,Adobe subscription,-397.52,POS-HC9M56
+2026-11-09,JE-10291,Software Subscriptions,QuickBooks Online subscription,-47.34,
+2026-11-09,JE-10292,Accounts Receivable,Payment received - Evergreen Dental INV-1257,1460.88,ACH-9WE8HQ
+2026-11-09,JE-10293,Software Subscriptions,QuickBooks Online subscription,-109.20,
+2026-11-09,JE-10294,Software Subscriptions,Zoom subscription,-132.69,
+2026-11-09,JE-10295,Accounts Receivable,Payment received - Delta Logistics INV-1273,2553.39,WIRE-S7HFLG
+2026-11-09,JE-10296,Software Subscriptions,Canva subscription,-116.46,
+2026-11-09,JE-10297,Accounts Payable,Bill payment - Grainger BILL-678,-1730.32,ACH-A3VWMT
+2026-11-09,JE-10298,Merchant Settlements,Square settlement,1700.63,STL-SXP41L
+2026-11-09,JE-10299,Merchant Settlements,Square settlement,1131.54,
+2026-11-09,JE-10300,Accounts Payable,Bill payment - Comcast Business BILL-694,-3015.93,
+2026-11-09,JE-10301,Accounts Receivable,Payment received - Ironwood Fitness INV-1298,7334.29,
+2026-11-09,JE-10302,Accounts Receivable,Payment received - Acme Corp INV-1326,3148.37,
+2026-11-09,JE-10303,Software Subscriptions,Canva subscription,-109.07,POS-4A5PBH
+2026-11-09,JE-10304,Merchant Settlements,Square settlement,1473.12,STL-3LRDFH
+2026-11-09,JE-10305,Accounts Receivable,Payment received - Brightline Studio INV-1206,3573.44,ACH-P42OAT
+2026-11-09,JE-10306,Accounts Payable,Bill payment - Grainger BILL-678,-1730.32,ACH-A3VWMT
+2026-11-10,JE-10307,Contract Labor,Contractor payment - Sofia Muller,-950.00,
+2026-11-10,JE-10308,Contract Labor,Contractor payment - Diego Nguyen,-1800.00,
+2026-11-10,JE-10309,Contract Labor,Contractor payment - Chen Garcia,-1950.00,
+2026-11-10,JE-10310,Membership Revenue,Membership - Diego Murphy $149 plan,149.00,
+2026-11-10,JE-10311,Accounts Payable,Bill payment - FedEx BILL-558,-447.44,
+2026-11-10,JE-10312,Accounts Receivable,Payment received - Foxglove Bakery INV-1045,2809.48,
+2026-11-10,JE-10313,Accounts Receivable,Payment received - Granite Peak Co INV-1073,1840.65,INV-1073
+2026-11-10,JE-10314,Accounts Receivable,Payment received - Brightline Studio INV-1114,635.75,INV-1114
+2026-11-10,JE-10315,Merchant Settlements,Square settlement,1654.64,
+2026-11-10,JE-10316,Merchant Settlements,Square settlement,302.46,
+2026-11-10,JE-10317,Software Subscriptions,Adobe subscription,-381.08,POS-PIPKZT
+2026-11-10,JE-10318,Accounts Receivable,Payment received - Juniper Events INV-1152,2140.16,
+2026-11-10,JE-10319,Software Subscriptions,QuickBooks Online subscription,-372.26,POS-09DSC9
+2026-11-10,JE-10320,Accounts Receivable,Payment received - Delta Logistics INV-1165,3498.14,ACH-9OQZLB
+2026-11-10,JE-10321,Accounts Receivable,Payment received - Harbor Health INV-1174,2553.48,ACH-LQ82EY
+2026-11-10,JE-10322,Software Subscriptions,Canva subscription,-95.58,
+2026-11-10,JE-10323,Accounts Receivable,Payment received - Brightline Studio INV-1178,1354.81,INV-1178
+2026-11-10,JE-10324,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1184,1762.26,INV-1184
+2026-11-10,JE-10325,Merchant Settlements,Square settlement,454.53,
+2026-11-10,JE-10326,Merchant Settlements,Square settlement,350.37,STL-6KD53Q
+2026-11-10,JE-10327,Accounts Receivable,Payment received - Ironwood Fitness INV-1198,2089.00,WIRE-X9B4XR
+2026-11-10,JE-10328,Accounts Payable,Bill payment - Comcast Business BILL-610,-3402.60,ACH-GDFB9M
+2026-11-10,JE-10329,Software Subscriptions,Dropbox subscription,-156.88,
+2026-11-10,JE-10330,Merchant Settlements,Square settlement,1078.91,STL-SE1VEZ
+2026-11-10,JE-10331,Software Subscriptions,Canva subscription,-150.60,POS-I9R8L8
+2026-11-10,JE-10332,Accounts Receivable,Payment received - Brightline Studio INV-1238,2107.93,INV-1238
+2026-11-10,JE-10333,Merchant Settlements,Square settlement,1165.28,
+2026-11-10,JE-10334,Merchant Settlements,Square settlement,1722.76,STL-3AHT5Y
+2026-11-10,JE-10335,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-657,-3353.21,ACH-RTQ0TJ
+2026-11-10,JE-10336,Accounts Payable,Bill payment - Sysco BILL-660,-751.72,BILL-660
+2026-11-10,JE-10337,Accounts Receivable,Payment received - Granite Peak Co INV-1266,2471.98,INV-1266
+2026-11-10,JE-10338,Accounts Payable,Bill payment - Uline BILL-668,-509.00,ACH-9FZP6H
+2026-11-10,JE-10339,Accounts Payable,Bill payment - Sysco BILL-693,-709.77,BILL-693
+2026-11-10,JE-10340,Accounts Payable,Bill payment - Staples BILL-696,-1806.13,BILL-696
+2026-11-10,JE-10341,Accounts Payable,Bill payment - Sysco BILL-703,-2635.25,ACH-C1BG25
+2026-11-10,JE-10342,Accounts Receivable,Payment received - Brightline Studio INV-1300,3686.61,INV-1300
+2026-11-10,JE-10343,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-717,-1909.93,BILL-717
+2026-11-10,JE-10344,Accounts Receivable,Payment received - Harbor Health INV-1345,389.44,INV-1345
+2026-11-10,JE-10345,Accounts Payable,Bill payment - FedEx BILL-734,-4763.26,ACH-TYCERV
+2026-11-10,JE-10346,Accounts Payable,Bill payment - Comcast Business BILL-624,-511.35,
+2026-11-10,JE-10347,Accounts Payable,Bill payment - Grainger BILL-728,-3710.60,
+2026-11-11,JE-10348,Contract Labor,Contractor payment - Ana Muller,-1800.00,
+2026-11-11,JE-10349,Contract Labor,Contractor payment - Maria Silva,-1800.00,
+2026-11-11,JE-10350,Contract Labor,Contractor payment - James Khan,-100.00,
+2026-11-11,JE-10351,Contract Labor,Contractor payment - Maria Kim,-2600.00,
+2026-11-11,JE-10352,Contract Labor,Contractor payment - Lena Ali,-2600.00,
+2026-11-11,JE-10353,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-559,-2204.90,
+2026-11-11,JE-10354,Accounts Receivable,Payment received - Foxglove Bakery INV-1046,2809.48,
+2026-11-11,JE-10355,Accounts Receivable,Payment received - Granite Peak Co INV-1061,1344.99,INV-1061
+2026-11-11,JE-10356,Accounts Receivable,Payment received - Juniper Events INV-1072,1415.20,INV-1072
+2026-11-11,JE-10357,Merchant Settlements,Square settlement,967.70,
+2026-11-11,JE-10358,Accounts Receivable,Payment received - Juniper Events INV-1131,2442.66,
+2026-11-11,JE-10359,Software Subscriptions,Slack subscription,-27.36,
+2026-11-11,JE-10360,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1175,3800.24,INV-1175
+2026-11-11,JE-10361,Accounts Receivable,Payment received - Granite Peak Co INV-1182,1326.71,INV-1182
+2026-11-11,JE-10362,Accounts Receivable,Payment received - Evergreen Dental INV-1197,3932.12,ACH-Q0U364
+2026-11-11,JE-10363,Merchant Settlements,Square settlement,1009.14,
+2026-11-11,JE-10364,Accounts Payable,Bill payment - Staples BILL-621,-1395.23,ACH-S77OSH
+2026-11-11,JE-10365,Accounts Receivable,Payment received - Foxglove Bakery INV-1215,1961.40,INV-1215
+2026-11-11,JE-10366,Accounts Payable,Bill payment - Sysco BILL-622,-176.59,BILL-622
+2026-11-11,JE-10367,Software Subscriptions,Google Workspace subscription,-140.17,
+2026-11-11,JE-10368,Accounts Receivable,Payment received - Acme Corp INV-1227,1391.94,ACH-HBDZPM
+2026-11-11,JE-10369,Accounts Payable,Bill payment - Comcast Business BILL-642,-2236.20,BILL-642
+2026-11-11,JE-10370,Accounts Payable,Bill payment - Office Depot BILL-655,-4767.25,ACH-G321VX
+2026-11-11,JE-10371,Merchant Settlements,Square settlement,1685.98,STL-7DSAVW
+2026-11-11,JE-10372,Accounts Receivable,Payment received - Granite Peak Co INV-1269,2367.05,
+2026-11-11,JE-10373,Merchant Settlements,Square settlement,961.61,
+2026-11-11,JE-10374,Software Subscriptions,Google Workspace subscription,-349.59,POS-CKIZVE
+2026-11-11,JE-10375,Merchant Settlements,Square settlement,1292.33,
+2026-11-11,JE-10376,Accounts Payable,Bill payment - Uline BILL-698,-1234.97,ACH-YUCWM2
+2026-11-11,JE-10377,Merchant Settlements,Square settlement,1641.85,
+2026-11-11,JE-10378,Merchant Settlements,Square settlement,779.05,STL-FA8TGJ
+2026-11-11,JE-10379,Accounts Receivable,Payment received - Evergreen Dental INV-1323,2513.51,INV-1323
+2026-11-11,JE-10380,Merchant Settlements,Square settlement,151.80,STL-YBAEMF
+2026-11-11,JE-10381,Software Subscriptions,Zoom subscription,-361.44,POS-XPWO93
+2026-11-11,JE-10382,Accounts Payable,Bill payment - Comcast Business BILL-730,-4308.97,BILL-730
+2026-11-11,JE-10383,Software Subscriptions,Canva subscription,-364.18,
+2026-11-12,JE-10384,Contract Labor,Contractor payment - Chen Lopez,-1450.00,
+2026-11-12,JE-10385,Contract Labor,Contractor payment - Ivan Smith,-1800.00,
+2026-11-12,JE-10386,Contract Labor,Contractor payment - Omar Gupta,-1800.00,
+2026-11-12,JE-10387,Contract Labor,Contractor payment - Emma Khan,-2600.00,
+2026-11-12,JE-10388,Contract Labor,Contractor payment - Zara Silva,-2200.00,
+2026-11-12,JE-10389,Contract Labor,Contractor payment - Emma Khan,-250.00,
+2026-11-12,JE-10390,Contract Labor,Contractor payment - Yuki Haddad,-250.00,
+2026-11-12,JE-10391,Contract Labor,Contractor payment - James Silva,-650.00,
+2026-11-12,JE-10392,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-560,-2204.90,
+2026-11-12,JE-10393,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1058,2891.95,INV-1058
+2026-11-12,JE-10394,Accounts Receivable,Payment received - Harbor Health INV-1060,1775.59,INV-1060
+2026-11-12,JE-10395,Accounts Receivable,Payment received - Harbor Health INV-1068,763.10,INV-1068
+2026-11-12,JE-10396,Accounts Receivable,Payment received - Delta Logistics INV-1069,1875.96,INV-1069
+2026-11-12,JE-10397,Accounts Receivable,Payment received - Delta Logistics INV-1118,1680.76,INV-1118
+2026-11-12,JE-10398,Merchant Settlements,Square settlement,1015.35,
+2026-11-12,JE-10399,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1153,929.98,INV-1153
+2026-11-12,JE-10400,Merchant Settlements,Square settlement,501.38,
+2026-11-12,JE-10401,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1171,1658.42,ACH-WE4X50
+2026-11-12,JE-10402,Accounts Receivable,Payment received - Brightline Studio INV-1177,1170.81,INV-1177
+2026-11-12,JE-10403,Software Subscriptions,Slack subscription,-152.48,
+2026-11-12,JE-10404,Accounts Payable,Bill payment - FedEx BILL-627,-1638.50,
+2026-11-12,JE-10405,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1230,347.02,WIRE-Y6H5HJ
+2026-11-12,JE-10406,Software Subscriptions,Adobe subscription,-394.95,
+2026-11-12,JE-10407,Merchant Settlements,Square settlement,302.39,STL-0FP8JE
+2026-11-12,JE-10408,Accounts Payable,Bill payment - Sysco BILL-645,-2650.90,ACH-M1R4MH
+2026-11-12,JE-10409,Merchant Settlements,Square settlement,1010.84,
+2026-11-12,JE-10410,Software Subscriptions,Dropbox subscription,-227.32,
+2026-11-12,JE-10411,Software Subscriptions,QuickBooks Online subscription,-372.18,
+2026-11-12,JE-10412,Merchant Settlements,Square settlement,1066.77,STL-IYC8O0
+2026-11-12,JE-10413,Merchant Settlements,Square settlement,457.81,STL-4K61O1
+2026-11-12,JE-10414,Accounts Payable,Bill payment - FedEx BILL-674,-2684.44,ACH-W41YSU
+2026-11-12,JE-10415,Software Subscriptions,Dropbox subscription,-75.38,
+2026-11-12,JE-10416,Accounts Payable,Bill payment - Comcast Business BILL-679,-2480.25,BILL-679
+2026-11-12,JE-10417,Accounts Payable,Bill payment - Sysco BILL-680,-2826.12,ACH-H061T6
+2026-11-12,JE-10418,Accounts Receivable,Payment received - Foxglove Bakery INV-1284,3015.48,INV-1284
+2026-11-12,JE-10419,Accounts Payable,Bill payment - Staples BILL-700,-596.95,BILL-700
+2026-11-12,JE-10420,Accounts Receivable,Payment received - Granite Peak Co INV-1310,3148.52,INV-1310
+2026-11-12,JE-10421,Accounts Receivable,Payment received - Juniper Events INV-1316,1025.24,
+2026-11-12,JE-10422,Merchant Settlements,Square settlement,422.44,
+2026-11-12,JE-10423,Software Subscriptions,QuickBooks Online subscription,-383.40,POS-WNE0TB
+2026-11-12,JE-10424,Accounts Receivable,Payment received - Delta Logistics INV-1340,1267.11,INV-1340
+2026-11-12,JE-10425,Software Subscriptions,Canva subscription,-275.37,POS-URAUFQ
+2026-11-13,JE-10426,Contract Labor,Contractor payment - Noah Khan,-1450.00,
+2026-11-13,JE-10427,Contract Labor,Contractor payment - Zara Murphy,-250.00,
+2026-11-13,JE-10428,Accounts Payable,Bill payment - Grainger BILL-551,-2405.03,
+2026-11-13,JE-10429,Accounts Receivable,Payment received - Acme Corp INV-1059,2401.64,INV-1059
+2026-11-13,JE-10430,Accounts Payable,Bill payment - Uline BILL-572,-4220.73,
+2026-11-13,JE-10431,Merchant Settlements,Square settlement,698.54,
+2026-11-13,JE-10432,Merchant Settlements,Square settlement,388.10,
+2026-11-13,JE-10433,Merchant Settlements,Square settlement,1041.28,
+2026-11-13,JE-10434,Accounts Receivable,Payment received - Acme Corp INV-1155,3257.78,ACH-XVK0H7
+2026-11-13,JE-10435,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-578,-2078.35,BILL-578
+2026-11-13,JE-10436,Merchant Settlements,Square settlement,311.41,
+2026-11-13,JE-10437,Accounts Receivable,Payment received - Juniper Events INV-1196,3507.71,WIRE-DC4Z06
+2026-11-13,JE-10438,Software Subscriptions,Canva subscription,-393.73,
+2026-11-13,JE-10439,Accounts Receivable,Payment received - Juniper Events INV-1200,2625.05,INV-1200
+2026-11-13,JE-10440,Accounts Receivable,Payment received - Ironwood Fitness INV-1221,1924.69,WIRE-4D192R
+2026-11-13,JE-10441,Software Subscriptions,Mailchimp subscription,-48.57,POS-P8R0ZK
+2026-11-13,JE-10442,Software Subscriptions,Adobe subscription,-120.38,
+2026-11-13,JE-10443,Accounts Receivable,Payment received - Ironwood Fitness INV-1244,3470.64,INV-1244
+2026-11-13,JE-10444,Accounts Payable,Bill payment - Sysco BILL-641,-3281.28,BILL-641
+2026-11-13,JE-10445,Accounts Receivable,Payment received - Brightline Studio INV-1247,667.58,ACH-VPRM70
+2026-11-13,JE-10446,Software Subscriptions,Canva subscription,-121.25,
+2026-11-13,JE-10447,Merchant Settlements,Square settlement,423.87,
+2026-11-13,JE-10448,Accounts Payable,Bill payment - Comcast Business BILL-647,-1945.51,BILL-647
+2026-11-13,JE-10449,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-651,-1801.41,ACH-013M7S
+2026-11-13,JE-10450,Software Subscriptions,Zoom subscription,-343.50,
+2026-11-13,JE-10451,Merchant Settlements,Square settlement,936.44,
+2026-11-13,JE-10452,Merchant Settlements,Square settlement,612.39,STL-G41HH4
+2026-11-13,JE-10453,Accounts Payable,Bill payment - FedEx BILL-675,-753.54,ACH-Z6F4B8
+2026-11-13,JE-10454,Accounts Receivable,Payment received - Brightline Studio INV-1288,2497.31,INV-1288
+2026-11-13,JE-10455,Accounts Payable,Bill payment - Sysco BILL-709,-4464.50,ACH-6GI6SV
+2026-11-13,JE-10456,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-727,-4823.43,ACH-I29ZW4
+2026-11-13,JE-10457,Software Subscriptions,QuickBooks Online subscription,-153.46,POS-SK749F
+2026-11-14,JE-10458,Contract Labor,Contractor payment - Emma Okafor,-100.00,
+2026-11-14,JE-10459,Contract Labor,Contractor payment - Sofia Petrov,-2600.00,
+2026-11-14,JE-10460,Contract Labor,Contractor payment - Grace Brown,-1950.00,
+2026-11-14,JE-10461,Contract Labor,Contractor payment - Sofia Okafor,-2850.00,
+2026-11-14,JE-10462,Accounts Receivable,Payment received - Brightline Studio INV-1041,1483.71,
+2026-11-14,JE-10463,Accounts Payable,Bill payment - Grainger BILL-552,-2405.03,
+2026-11-14,JE-10464,Merchant Settlements,Square settlement,397.75,
+2026-11-14,JE-10465,Accounts Receivable,Payment received - Ironwood Fitness INV-1129,1704.81,
+2026-11-14,JE-10466,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1150,3143.14,WIRE-AYLHF6
+2026-11-14,JE-10467,Accounts Receivable,Payment received - Delta Logistics INV-1163,2297.72,WIRE-O8V17B
+2026-11-14,JE-10468,Accounts Payable,Bill payment - Office Depot BILL-594,-1712.15,ACH-1MW5F5
+2026-11-14,JE-10469,Accounts Payable,Bill payment - Sysco BILL-598,-2838.39,BILL-598
+2026-11-14,JE-10470,Accounts Receivable,Payment received - Ironwood Fitness INV-1181,3697.64,ACH-MVMT35
+2026-11-14,JE-10471,Accounts Payable,Bill payment - Staples BILL-618,-4528.75,ACH-6B6RUM
+2026-11-14,JE-10472,Accounts Receivable,Payment received - Acme Corp INV-1211,873.40,INV-1211
+2026-11-14,JE-10473,Accounts Payable,Bill payment - Staples BILL-625,-1528.04,ACH-PHMV0R
+2026-11-14,JE-10474,Accounts Receivable,Payment received - Ironwood Fitness INV-1222,1301.33,INV-1222
+2026-11-14,JE-10475,Accounts Receivable,Payment received - Granite Peak Co INV-1225,2968.14,INV-1225
+2026-11-14,JE-10476,Merchant Settlements,Square settlement,1375.73,
+2026-11-14,JE-10477,Accounts Receivable,Payment received - Evergreen Dental INV-1233,3146.34,ACH-19GD59
+2026-11-14,JE-10478,Merchant Settlements,Square settlement,845.86,STL-8QTATH
+2026-11-14,JE-10479,Merchant Settlements,Square settlement,1155.69,STL-R8PTD9
+2026-11-14,JE-10480,Accounts Payable,Bill payment - Uline BILL-672,-3452.84,ACH-HNPGG9
+2026-11-14,JE-10481,Accounts Receivable,Payment received - Juniper Events INV-1287,559.88,INV-1287
+2026-11-14,JE-10482,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-713,-580.52,BILL-713
+2026-11-14,JE-10483,Accounts Payable,Bill payment - Sysco BILL-724,-4808.95,ACH-GDSBHY
+2026-11-14,JE-10484,Merchant Settlements,Square settlement,1402.83,STL-ZKJVHA
+2026-11-14,JE-10485,Accounts Receivable,Payment received - Ironwood Fitness INV-1339,3380.91,INV-1339
+2026-11-14,JE-10486,Accounts Payable,Bill payment - Office Depot BILL-594,-1712.15,ACH-1MW5F5
+2026-11-14,JE-10487,Accounts Payable,Bill payment - Sysco BILL-724,-4808.95,ACH-GDSBHY
+2026-11-14,JE-10488,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1150,3143.14,WIRE-AYLHF6
+2026-11-14,JE-10489,Accounts Payable,Bill payment - Comcast Business BILL-694,-3015.93,
+2026-11-15,JE-10490,Contract Labor,Contractor payment - Noah Petrov,-950.00,
+2026-11-15,JE-10491,Contract Labor,Contractor payment - Zara Haddad,-1950.00,
+2026-11-15,JE-10492,Contract Labor,Contractor payment - Chen Rossi,-650.00,
+2026-11-15,JE-10493,Accounts Receivable,Payment received - Brightline Studio INV-1042,1483.71,
+2026-11-15,JE-10494,Accounts Receivable,Payment received - Delta Logistics INV-1055,2827.03,INV-1055
+2026-11-15,JE-10495,Accounts Receivable,Payment received - Foxglove Bakery INV-1057,2358.97,INV-1057
+2026-11-15,JE-10496,Accounts Receivable,Payment received - Harbor Health INV-1096,2307.06,INV-1096
+2026-11-15,JE-10497,Accounts Receivable,Payment received - Acme Corp INV-1098,578.53,INV-1098
+2026-11-15,JE-10498,Accounts Receivable,Payment received - Acme Corp INV-1100,1316.26,INV-1100
+2026-11-15,JE-10499,Merchant Settlements,Square settlement,997.49,
+2026-11-15,JE-10500,Merchant Settlements,Square settlement,585.20,
+2026-11-15,JE-10501,Accounts Receivable,Payment received - Delta Logistics INV-1133,857.32,
+2026-11-15,JE-10502,Payroll Expense,Payroll net pay 2026-11-15,-14993.00,PR-RDS1RC
+2026-11-15,JE-10503,Accounts Payable,Bill payment - Office Depot BILL-588,-2966.19,BILL-588
+2026-11-15,JE-10504,Accounts Payable,Bill payment - Sysco BILL-590,-1484.98,BILL-590
+2026-11-15,JE-10505,Merchant Settlements,Square settlement,1386.87,
+2026-11-15,JE-10506,Accounts Payable,Bill payment - Office Depot BILL-597,-1041.30,ACH-CAUCBV
+2026-11-15,JE-10507,Accounts Payable,Bill payment - FedEx BILL-599,-3598.90,ACH-JOCC8Y
+2026-11-15,JE-10508,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-605,-3024.83,ACH-H5L0B7
+2026-11-15,JE-10509,Merchant Settlements,Square settlement,894.30,STL-HJ9PWT
+2026-11-15,JE-10510,Software Subscriptions,Zoom subscription,-303.06,
+2026-11-15,JE-10511,Accounts Receivable,Payment received - Juniper Events INV-1224,1034.82,ACH-AR4HEK
+2026-11-15,JE-10512,Software Subscriptions,Zoom subscription,-276.19,POS-H67R0I
+2026-11-15,JE-10513,Accounts Receivable,Payment received - Harbor Health INV-1252,1017.03,INV-1252
+2026-11-15,JE-10514,Merchant Settlements,Square settlement,438.80,STL-A9RV5G
+2026-11-15,JE-10515,Accounts Receivable,Payment received - Granite Peak Co INV-1264,2291.75,INV-1264
+2026-11-15,JE-10516,Accounts Receivable,Payment received - Harbor Health INV-1280,2480.71,INV-1280
+2026-11-15,JE-10517,Merchant Settlements,Square settlement,1377.98,
+2026-11-15,JE-10518,Accounts Payable,Bill payment - Uline BILL-691,-298.92,ACH-KJGFIE
+2026-11-15,JE-10519,Accounts Payable,Bill payment - Sysco BILL-695,-2315.12,BILL-695
+2026-11-15,JE-10520,Accounts Receivable,Payment received - Evergreen Dental INV-1301,3870.22,INV-1301
+2026-11-15,JE-10521,Accounts Receivable,Payment received - Ironwood Fitness INV-1303,615.27,INV-1303
+2026-11-15,JE-10522,Accounts Receivable,Payment received - Evergreen Dental INV-1314,1635.95,
+2026-11-15,JE-10523,Merchant Settlements,Square settlement,1083.56,
+2026-11-15,JE-10524,Merchant Settlements,Square settlement,1359.10,
+2026-11-15,JE-10525,Accounts Receivable,Payment received - Foxglove Bakery INV-1324,2760.18,ACH-MF83KB
+2026-11-15,JE-10526,Software Subscriptions,Slack subscription,-173.99,
+2026-11-15,JE-10527,Software Subscriptions,Canva subscription,-32.40,
+2026-11-15,JE-10528,Merchant Settlements,Square settlement,564.87,
+2026-11-16,JE-10529,Contract Labor,Contractor payment - Liam Silva,-1450.00,
+2026-11-16,JE-10530,Contract Labor,Contractor payment - Kofi Lopez,-100.00,
+2026-11-16,JE-10531,Contract Labor,Contractor payment - Ana Haddad,-2600.00,
+2026-11-16,JE-10532,Contract Labor,Contractor payment - Emma Brown,-650.00,
+2026-11-16,JE-10533,Contract Labor,Contractor payment - Yuki Garcia,-650.00,
+2026-11-16,JE-10534,Contract Labor,Contractor payment - Priya Tanaka,-650.00,
+2026-11-16,JE-10535,Accounts Receivable,Payment received - Ironwood Fitness INV-1056,2157.48,INV-1056
+2026-11-16,JE-10536,Accounts Receivable,Payment received - Juniper Events INV-1097,711.09,INV-1097
+2026-11-16,JE-10537,Accounts Receivable,Payment received - Juniper Events INV-1099,1446.02,INV-1099
+2026-11-16,JE-10538,Merchant Settlements,Square settlement,1451.36,
+2026-11-16,JE-10539,Software Subscriptions,Dropbox subscription,-89.32,POS-E0ME30
+2026-11-16,JE-10540,Accounts Payable,Bill payment - Uline BILL-589,-360.56,BILL-589
+2026-11-16,JE-10541,Merchant Settlements,Square settlement,236.30,STL-K177VH
+2026-11-16,JE-10542,Accounts Payable,Bill payment - Grainger BILL-632,-1789.64,ACH-32LKHA
+2026-11-16,JE-10543,Merchant Settlements,Square settlement,481.32,
+2026-11-16,JE-10544,Accounts Receivable,Payment received - Harbor Health INV-1239,1532.84,INV-1239
+2026-11-16,JE-10545,Accounts Receivable,Payment received - Delta Logistics INV-1240,2584.08,WIRE-WLDWVU
+2026-11-16,JE-10546,Software Subscriptions,Slack subscription,-56.63,
+2026-11-16,JE-10547,Software Subscriptions,Mailchimp subscription,-268.72,
+2026-11-16,JE-10548,Accounts Receivable,Payment received - Granite Peak Co INV-1294,3524.66,INV-1294
+2026-11-16,JE-10549,Merchant Settlements,Square settlement,1280.81,STL-VGNSK3
+2026-11-16,JE-10550,Merchant Settlements,Square settlement,527.45,
+2026-11-16,JE-10551,Software Subscriptions,QuickBooks Online subscription,-296.46,
+2026-11-16,JE-10552,Software Subscriptions,Adobe subscription,-393.15,POS-61IGSR
+2026-11-16,JE-10553,Software Subscriptions,Dropbox subscription,-149.17,
+2026-11-16,JE-10554,Merchant Settlements,Square settlement,1322.42,STL-WEUPQO
+2026-11-17,JE-10555,Contract Labor,Contractor payment - Yuki Gupta,-950.00,
+2026-11-17,JE-10556,Contract Labor,Contractor payment - Priya Brown,-950.00,
+2026-11-17,JE-10557,Contract Labor,Contractor payment - Yuki Rossi,-1800.00,
+2026-11-17,JE-10558,Contract Labor,Contractor payment - Omar Silva,-1950.00,
+2026-11-17,JE-10559,Accounts Receivable,Payment received - Brightline Studio INV-1049,387.15,INV-1049
+2026-11-17,JE-10560,Accounts Receivable,Payment received - Harbor Health INV-1050,1511.61,INV-1050
+2026-11-17,JE-10561,Accounts Receivable,Payment received - Foxglove Bakery INV-1121,389.41,INV-1121
+2026-11-17,JE-10562,Accounts Payable,Bill payment - Sysco BILL-566,-2380.34,
+2026-11-17,JE-10563,Merchant Settlements,Square settlement,910.16,
+2026-11-17,JE-10564,Accounts Receivable,Payment received - Juniper Events INV-1162,1547.98,INV-1162
+2026-11-17,JE-10565,Merchant Settlements,Square settlement,384.57,STL-Z1FHO9
+2026-11-17,JE-10566,Accounts Receivable,Payment received - Juniper Events INV-1164,3390.16,ACH-AYLJAA
+2026-11-17,JE-10567,Accounts Receivable,Payment received - Delta Logistics INV-1185,2210.72,INV-1185
+2026-11-17,JE-10568,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1192,1813.97,
+2026-11-17,JE-10569,Software Subscriptions,Zoom subscription,-365.95,
+2026-11-17,JE-10570,Merchant Settlements,Square settlement,197.43,
+2026-11-17,JE-10571,Merchant Settlements,Square settlement,1294.84,
+2026-11-17,JE-10572,Accounts Payable,Bill payment - Grainger BILL-629,-3960.04,BILL-629
+2026-11-17,JE-10573,Accounts Receivable,Payment received - Harbor Health INV-1232,2145.74,INV-1232
+2026-11-17,JE-10574,Accounts Payable,Bill payment - Sysco BILL-639,-4007.20,ACH-B69WME
+2026-11-17,JE-10575,Accounts Payable,Bill payment - Grainger BILL-649,-3522.79,BILL-649
+2026-11-17,JE-10576,Software Subscriptions,QuickBooks Online subscription,-222.89,
+2026-11-17,JE-10577,Accounts Payable,Bill payment - Staples BILL-662,-1383.49,ACH-O6KQBL
+2026-11-17,JE-10578,Merchant Settlements,Square settlement,1532.33,
+2026-11-17,JE-10579,Accounts Receivable,Payment received - Ironwood Fitness INV-1274,1128.59,
+2026-11-17,JE-10580,Merchant Settlements,Square settlement,205.66,
+2026-11-17,JE-10581,Software Subscriptions,Canva subscription,-171.79,
+2026-11-17,JE-10582,Software Subscriptions,QuickBooks Online subscription,-270.38,
+2026-11-17,JE-10583,Accounts Receivable,Payment received - Acme Corp INV-1311,2663.10,WIRE-G5984V
+2026-11-17,JE-10584,Merchant Settlements,Square settlement,1606.93,
+2026-11-17,JE-10585,Software Subscriptions,Dropbox subscription,-251.60,
+2026-11-17,JE-10586,Accounts Payable,Bill payment - Grainger BILL-731,-4214.84,BILL-731
+2026-11-17,JE-10587,Accounts Payable,Bill payment - Sysco BILL-639,-4007.20,ACH-B69WME
+2026-11-17,JE-10588,Accounts Payable,Bill payment - FedEx BILL-592,-4487.00,
+2026-11-17,JE-10589,Software Subscriptions,Google Workspace subscription,-207.70,
+2026-11-18,JE-10590,Contract Labor,Contractor payment - Yuki Kim,-950.00,
+2026-11-18,JE-10591,Contract Labor,Contractor payment - Grace Tanaka,-100.00,
+2026-11-18,JE-10592,Contract Labor,Contractor payment - James Garcia,-1950.00,
+2026-11-18,JE-10593,Contract Labor,Contractor payment - Sofia Wang,-250.00,
+2026-11-18,JE-10594,Contract Labor,Contractor payment - Zara Garcia,-450.00,
+2026-11-18,JE-10595,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1047,2585.66,INV-1047
+2026-11-18,JE-10596,Accounts Receivable,Payment received - Foxglove Bakery INV-1048,1653.54,INV-1048
+2026-11-18,JE-10597,Accounts Receivable,Payment received - Brightline Studio INV-1093,1064.59,INV-1093
+2026-11-18,JE-10598,Accounts Receivable,Payment received - Brightline Studio INV-1094,1721.03,INV-1094
+2026-11-18,JE-10599,Accounts Receivable,Payment received - Brightline Studio INV-1113,2463.20,INV-1113
+2026-11-18,JE-10600,Accounts Receivable,Payment received - Ironwood Fitness INV-1122,1436.17,INV-1122
+2026-11-18,JE-10601,Merchant Settlements,Square settlement,1255.50,
+2026-11-18,JE-10602,Sales Returns,Refund - Foxglove Bakery,-153.17,
+2026-11-18,JE-10603,Sales Returns,Refund - Delta Logistics,-285.88,
+2026-11-18,JE-10604,Accounts Receivable,Payment received - Harbor Health INV-1157,3451.11,WIRE-UHD7AR
+2026-11-18,JE-10605,Accounts Payable,Bill payment - FedEx BILL-586,-779.74,BILL-586
+2026-11-18,JE-10606,Accounts Receivable,Payment received - Harbor Health INV-1190,2557.35,INV-1190
+2026-11-18,JE-10607,Merchant Settlements,Square settlement,784.21,
+2026-11-18,JE-10608,Merchant Settlements,Square settlement,520.77,STL-61EKY5
+2026-11-18,JE-10609,Software Subscriptions,Adobe subscription,-86.23,
+2026-11-18,JE-10610,Accounts Payable,Bill payment - Office Depot BILL-623,-996.23,BILL-623
+2026-11-18,JE-10611,Accounts Payable,Bill payment - Staples BILL-633,-4177.08,ACH-F97F9M
+2026-11-18,JE-10612,Accounts Receivable,Payment received - Harbor Health INV-1250,1266.75,INV-1250
+2026-11-18,JE-10613,Accounts Receivable,Payment received - Brightline Studio INV-1262,3967.75,INV-1262
+2026-11-18,JE-10614,Accounts Payable,Bill payment - Sysco BILL-663,-1580.75,BILL-663
+2026-11-18,JE-10615,Software Subscriptions,Slack subscription,-237.61,
+2026-11-18,JE-10616,Accounts Receivable,Payment received - Acme Corp INV-1267,1617.02,ACH-4S7URU
+2026-11-18,JE-10617,Software Subscriptions,Mailchimp subscription,-99.52,
+2026-11-18,JE-10618,Accounts Payable,Bill payment - Comcast Business BILL-671,-995.06,BILL-671
+2026-11-18,JE-10619,Accounts Receivable,Payment received - Delta Logistics INV-1285,1286.19,INV-1285
+2026-11-18,JE-10620,Merchant Settlements,Square settlement,1637.53,STL-VBCI88
+2026-11-18,JE-10621,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-720,-2558.17,BILL-720
+2026-11-18,JE-10622,Merchant Settlements,Square settlement,334.67,
+2026-11-18,JE-10623,Accounts Receivable,Payment received - Evergreen Dental INV-1329,2315.62,INV-1329
+2026-11-18,JE-10624,Software Subscriptions,Adobe subscription,-25.21,
+2026-11-18,JE-10625,Accounts Receivable,Payment received - Ironwood Fitness INV-1348,3310.78,WIRE-UZ1D28
+2026-11-19,JE-10626,Contract Labor,Contractor payment - Omar Okafor,-100.00,
+2026-11-19,JE-10627,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-553,-1698.98,
+2026-11-19,JE-10628,Accounts Receivable,Payment received - Granite Peak Co INV-1085,1588.98,INV-1085
+2026-11-19,JE-10629,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1086,2414.17,INV-1086
+2026-11-19,JE-10630,Accounts Receivable,Payment received - Granite Peak Co INV-1092,684.69,INV-1092
+2026-11-19,JE-10631,Accounts Receivable,Payment received - Acme Corp INV-1095,803.42,INV-1095
+2026-11-19,JE-10632,Accounts Receivable,Payment received - Delta Logistics INV-1120,1027.75,INV-1120
+2026-11-19,JE-10633,Accounts Receivable,Payment received - Delta Logistics INV-1127,2376.71,
+2026-11-19,JE-10634,Accounts Receivable,Payment received - Juniper Events INV-1132,2783.64,
+2026-11-19,JE-10635,Sales Returns,Refund - Acme Corp,-577.45,
+2026-11-19,JE-10636,Sales Returns,Refund - Ironwood Fitness,-1018.22,
+2026-11-19,JE-10637,Accounts Payable,Bill payment - Grainger BILL-576,-2841.28,BILL-576
+2026-11-19,JE-10638,Accounts Payable,Bill payment - Comcast Business BILL-584,-3234.97,BILL-584
+2026-11-19,JE-10639,Accounts Payable,Bill payment - Uline BILL-587,-3692.07,BILL-587
+2026-11-19,JE-10640,Merchant Settlements,Square settlement,1053.84,
+2026-11-19,JE-10641,Accounts Receivable,Payment received - Evergreen Dental INV-1187,3015.58,INV-1187
+2026-11-19,JE-10642,Software Subscriptions,QuickBooks Online subscription,-16.04,
+2026-11-19,JE-10643,Accounts Payable,Bill payment - Office Depot BILL-607,-2222.54,ACH-U5ABEO
+2026-11-19,JE-10644,Accounts Receivable,Payment received - Brightline Studio INV-1201,1856.63,ACH-PEP5ZK
+2026-11-19,JE-10645,Merchant Settlements,Square settlement,873.97,STL-OJ0NBV
+2026-11-19,JE-10646,Accounts Receivable,Payment received - Brightline Studio INV-1210,882.90,WIRE-UNZ6DV
+2026-11-19,JE-10647,Accounts Receivable,Payment received - Granite Peak Co INV-1220,2665.75,INV-1220
+2026-11-19,JE-10648,Accounts Receivable,Payment received - Harbor Health INV-1235,2808.23,INV-1235
+2026-11-19,JE-10649,Merchant Settlements,Square settlement,1746.28,
+2026-11-19,JE-10650,Software Subscriptions,Adobe subscription,-53.40,
+2026-11-19,JE-10651,Accounts Receivable,Payment received - Foxglove Bakery INV-1263,1588.08,
+2026-11-19,JE-10652,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1265,2348.89,ACH-CJFWRK
+2026-11-19,JE-10653,Software Subscriptions,QuickBooks Online subscription,-170.52,POS-GS1NDR
+2026-11-19,JE-10654,Accounts Receivable,Payment received - Delta Logistics INV-1275,3451.70,WIRE-QX14I4
+2026-11-19,JE-10655,Accounts Receivable,Payment received - Juniper Events INV-1278,2603.48,INV-1278
+2026-11-19,JE-10656,Merchant Settlements,Square settlement,1674.76,STL-7B7Q8N
+2026-11-19,JE-10657,Accounts Payable,Bill payment - Staples BILL-683,-3567.49,ACH-YUVCJO
+2026-11-19,JE-10658,Merchant Settlements,Square settlement,1502.59,
+2026-11-19,JE-10659,Merchant Settlements,Square settlement,307.61,
+2026-11-19,JE-10660,Merchant Settlements,Square settlement,655.80,
+2026-11-19,JE-10661,Accounts Payable,Bill payment - Office Depot BILL-707,-4304.08,BILL-707
+2026-11-19,JE-10662,Software Subscriptions,Dropbox subscription,-307.01,
+2026-11-19,JE-10663,Accounts Receivable,Payment received - Evergreen Dental INV-1327,1697.94,WIRE-1QMH31
+2026-11-19,JE-10664,Accounts Receivable,Payment received - Brightline Studio INV-1335,2724.69,WIRE-6OUEN6
+2026-11-19,JE-10665,Software Subscriptions,Canva subscription,-382.47,
+2026-11-19,JE-10666,Software Subscriptions,Canva subscription,-32.40,
+2026-11-19,JE-10667,Software Subscriptions,Canva subscription,-95.58,
+2026-11-20,JE-10668,Contract Labor,Contractor payment - Diego Smith,-950.00,
+2026-11-20,JE-10669,Contract Labor,Contractor payment - Omar Khan,-1450.00,
+2026-11-20,JE-10670,Contract Labor,Contractor payment - Liam Khan,-100.00,
+2026-11-20,JE-10671,Contract Labor,Contractor payment - Fatima Lopez,-2200.00,
+2026-11-20,JE-10672,Contract Labor,Contractor payment - Priya Okafor,-450.00,
+2026-11-20,JE-10673,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-554,-1698.98,
+2026-11-20,JE-10674,Accounts Receivable,Payment received - Ironwood Fitness INV-1052,2637.43,INV-1052
+2026-11-20,JE-10675,Accounts Receivable,Payment received - Brightline Studio INV-1053,1496.90,INV-1053
+2026-11-20,JE-10676,Accounts Receivable,Payment received - Delta Logistics INV-1054,2716.95,INV-1054
+2026-11-20,JE-10677,Accounts Receivable,Payment received - Foxglove Bakery INV-1107,1330.38,INV-1107
+2026-11-20,JE-10678,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1108,396.89,INV-1108
+2026-11-20,JE-10679,Merchant Settlements,Square settlement,1383.44,
+2026-11-20,JE-10680,Accounts Receivable,Payment received - Ironwood Fitness INV-1128,3556.45,
+2026-11-20,JE-10681,Accounts Receivable,Payment received - Evergreen Dental INV-1134,3035.61,
+2026-11-20,JE-10682,Merchant Settlements,Square settlement,1628.37,
+2026-11-20,JE-10683,Software Subscriptions,QuickBooks Online subscription,-395.99,
+2026-11-20,JE-10684,Accounts Receivable,Payment received - Acme Corp INV-1183,1880.30,WIRE-ZSOUJY
+2026-11-20,JE-10685,Accounts Receivable,Payment received - Brightline Studio INV-1188,3388.36,WIRE-A0O34A
+2026-11-20,JE-10686,Merchant Settlements,Square settlement,1673.99,STL-EYN4XB
+2026-11-20,JE-10687,Merchant Settlements,Square settlement,1321.31,STL-2WDS6Y
+2026-11-20,JE-10688,Accounts Payable,Bill payment - Comcast Business BILL-644,-2685.75,BILL-644
+2026-11-20,JE-10689,Software Subscriptions,Slack subscription,-312.44,
+2026-11-20,JE-10690,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-656,-2850.12,
+2026-11-20,JE-10691,Merchant Settlements,Square settlement,1330.60,STL-6DADQ1
+2026-11-20,JE-10692,Software Subscriptions,QuickBooks Online subscription,-78.22,POS-QH8HFH
+2026-11-20,JE-10693,Merchant Settlements,Square settlement,256.27,
+2026-11-20,JE-10694,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-667,-1994.99,BILL-667
+2026-11-20,JE-10695,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1281,3610.05,WIRE-1XIHP7
+2026-11-20,JE-10696,Software Subscriptions,Zoom subscription,-175.73,POS-H0WNQS
+2026-11-20,JE-10697,Merchant Settlements,Square settlement,1076.86,
+2026-11-20,JE-10698,Software Subscriptions,Google Workspace subscription,-354.01,
+2026-11-20,JE-10699,Accounts Payable,Bill payment - Staples BILL-684,-3759.76,BILL-684
+2026-11-20,JE-10700,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1286,3583.52,ACH-YWVXBP
+2026-11-20,JE-10701,Merchant Settlements,Square settlement,935.83,STL-H4V0U5
+2026-11-20,JE-10702,Accounts Receivable,Payment received - Harbor Health INV-1296,2945.27,
+2026-11-20,JE-10703,Accounts Receivable,Payment received - Foxglove Bakery INV-1297,2785.67,INV-1297
+2026-11-20,JE-10704,Accounts Payable,Bill payment - Office Depot BILL-704,-2563.09,BILL-704
+2026-11-20,JE-10705,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1307,3208.71,ACH-V1RCL0
+2026-11-20,JE-10706,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-711,-2956.83,BILL-711
+2026-11-20,JE-10707,Software Subscriptions,QuickBooks Online subscription,-272.93,POS-YPQF8L
+2026-11-20,JE-10708,Software Subscriptions,Zoom subscription,-126.49,
+2026-11-21,JE-10709,Contract Labor,Contractor payment - Aisha Petrov,-1450.00,
+2026-11-21,JE-10710,Contract Labor,Contractor payment - Maria Ali,-2850.00,
+2026-11-21,JE-10711,Membership Revenue,Membership - Ana Smith $149 plan,149.00,
+2026-11-21,JE-10712,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1051,1962.38,INV-1051
+2026-11-21,JE-10713,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1106,1084.21,INV-1106
+2026-11-21,JE-10714,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1109,2889.11,INV-1109
+2026-11-21,JE-10715,Accounts Receivable,Payment received - Delta Logistics INV-1110,1965.46,INV-1110
+2026-11-21,JE-10716,Accounts Receivable,Payment received - Foxglove Bakery INV-1117,3004.03,INV-1117
+2026-11-21,JE-10717,Accounts Payable,Bill payment - Sysco BILL-567,-1537.25,
+2026-11-21,JE-10718,Merchant Settlements,Square settlement,1762.31,
+2026-11-21,JE-10719,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1124,2380.51,
+2026-11-21,JE-10720,Sales Returns,Refund - Ironwood Fitness,-664.36,
+2026-11-21,JE-10721,Sales Returns,Refund - Granite Peak Co,-1134.81,
+2026-11-21,JE-10722,Accounts Receivable,Payment received - Acme Corp INV-1154,3405.82,WIRE-H4VQYV
+2026-11-21,JE-10723,Accounts Receivable,Payment received - Juniper Events INV-1156,3524.79,WIRE-LJVV2X
+2026-11-21,JE-10724,Software Subscriptions,Mailchimp subscription,-153.21,POS-H4Y2RR
+2026-11-21,JE-10725,Merchant Settlements,Square settlement,476.84,
+2026-11-21,JE-10726,Accounts Receivable,Payment received - Delta Logistics INV-1172,1254.83,ACH-QIG8BF
+2026-11-21,JE-10727,Accounts Payable,Bill payment - Staples BILL-595,-592.81,BILL-595
+2026-11-21,JE-10728,Software Subscriptions,Slack subscription,-288.84,POS-VAKZLP
+2026-11-21,JE-10729,Software Subscriptions,QuickBooks Online subscription,-152.54,
+2026-11-21,JE-10730,Merchant Settlements,Square settlement,1548.82,STL-1K6K0R
+2026-11-21,JE-10731,Software Subscriptions,Slack subscription,-246.57,
+2026-11-21,JE-10732,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-613,-3054.84,ACH-HUVAFW
+2026-11-21,JE-10733,Accounts Receivable,Payment received - Granite Peak Co INV-1212,2723.12,INV-1212
+2026-11-21,JE-10734,Accounts Receivable,Payment received - Delta Logistics INV-1231,3428.14,WIRE-KJM0N0
+2026-11-21,JE-10735,Accounts Payable,Bill payment - Staples BILL-634,-1404.56,BILL-634
+2026-11-21,JE-10736,Software Subscriptions,QuickBooks Online subscription,-82.62,POS-OX1H62
+2026-11-21,JE-10737,Accounts Receivable,Payment received - Harbor Health INV-1261,730.31,WIRE-I73B0B
+2026-11-21,JE-10738,Merchant Settlements,Square settlement,249.12,
+2026-11-21,JE-10739,Accounts Payable,Bill payment - Staples BILL-685,-3643.62,ACH-DJ0A56
+2026-11-21,JE-10740,Accounts Payable,Bill payment - Grainger BILL-705,-3778.95,ACH-7DZZYM
+2026-11-21,JE-10741,Merchant Settlements,Square settlement,1053.23,
+2026-11-21,JE-10742,Accounts Receivable,Payment received - Evergreen Dental INV-1322,1845.43,INV-1322
+2026-11-21,JE-10743,Merchant Settlements,Square settlement,1243.01,STL-3SOJTE
+2026-11-21,JE-10744,Accounts Payable,Bill payment - Grainger BILL-726,-2668.57,BILL-726
+2026-11-21,JE-10745,Software Subscriptions,Google Workspace subscription,-197.46,POS-4NFOL2
+2026-11-21,JE-10746,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1336,3393.42,ACH-C28019
+2026-11-21,JE-10747,Merchant Settlements,Square settlement,680.48,
+2026-11-21,JE-10748,Accounts Receivable,Payment received - Juniper Events INV-1346,3684.37,ACH-6R2WTL
+2026-11-21,JE-10749,Accounts Receivable,Payment received - Harbor Health INV-1261,730.31,WIRE-I73B0B
+2026-11-22,JE-10750,Contract Labor,Contractor payment - Sofia Smith,-650.00,
+2026-11-22,JE-10751,Membership Revenue,Membership - Diego Mensah $149 plan,149.00,
+2026-11-22,JE-10752,Accounts Receivable,Payment received - Juniper Events INV-1062,2339.97,INV-1062
+2026-11-22,JE-10753,Accounts Receivable,Payment received - Evergreen Dental INV-1065,2484.57,INV-1065
+2026-11-22,JE-10754,Accounts Receivable,Payment received - Brightline Studio INV-1066,2202.10,INV-1066
+2026-11-22,JE-10755,Merchant Settlements,Square settlement,789.80,STL-X6YBMM
+2026-11-22,JE-10756,Merchant Settlements,Square settlement,1099.11,
+2026-11-22,JE-10757,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-593,-3645.92,ACH-X56VNU
+2026-11-22,JE-10758,Merchant Settlements,Square settlement,277.37,STL-F8FDBM
+2026-11-22,JE-10759,Accounts Receivable,Payment received - Foxglove Bakery INV-1193,3906.98,INV-1193
+2026-11-22,JE-10760,Accounts Receivable,Payment received - Juniper Events INV-1205,1034.64,ACH-VHCMQ5
+2026-11-22,JE-10761,Accounts Receivable,Payment received - Evergreen Dental INV-1207,718.32,
+2026-11-22,JE-10762,Merchant Settlements,Square settlement,1661.36,
+2026-11-22,JE-10763,Software Subscriptions,Dropbox subscription,-251.71,POS-LYNH8U
+2026-11-22,JE-10764,Accounts Payable,Bill payment - Office Depot BILL-640,-1062.64,ACH-410RJO
+2026-11-22,JE-10765,Merchant Settlements,Square settlement,733.77,
+2026-11-22,JE-10766,Accounts Payable,Bill payment - Staples BILL-664,-1912.11,BILL-664
+2026-11-22,JE-10767,Software Subscriptions,Canva subscription,-342.47,POS-5W3WB9
+2026-11-22,JE-10768,Merchant Settlements,Square settlement,572.71,
+2026-11-22,JE-10769,Accounts Payable,Bill payment - Staples BILL-682,-2129.26,BILL-682
+2026-11-22,JE-10770,Software Subscriptions,Slack subscription,-381.55,
+2026-11-22,JE-10771,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-687,-2021.89,BILL-687
+2026-11-22,JE-10772,Software Subscriptions,QuickBooks Online subscription,-195.11,POS-SJHW4I
+2026-11-22,JE-10773,Accounts Payable,Bill payment - FedEx BILL-712,-1314.16,
+2026-11-22,JE-10774,Accounts Receivable,Payment received - Evergreen Dental INV-1317,2479.47,INV-1317
+2026-11-22,JE-10775,Merchant Settlements,Square settlement,1312.24,
+2026-11-22,JE-10776,Software Subscriptions,Mailchimp subscription,-166.33,
+2026-11-22,JE-10777,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-593,-3645.92,ACH-X56VNU
+2026-11-23,JE-10778,Contract Labor,Contractor payment - Yuki Silva,-1800.00,
+2026-11-23,JE-10779,Contract Labor,Contractor payment - Ana Haddad,-2600.00,
+2026-11-23,JE-10780,Contract Labor,Contractor payment - Aisha Lopez,-2850.00,
+2026-11-23,JE-10781,Membership Revenue,Membership - Diego Smith $149 plan,149.00,
+2026-11-23,JE-10782,Membership Revenue,Membership - Priya Nguyen $149 plan,149.00,
+2026-11-23,JE-10783,Accounts Receivable,Payment received - Acme Corp INV-1043,1504.30,
+2026-11-23,JE-10784,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-555,-2518.31,
+2026-11-23,JE-10785,Accounts Receivable,Payment received - Ironwood Fitness INV-1063,416.48,INV-1063
+2026-11-23,JE-10786,Accounts Receivable,Payment received - Juniper Events INV-1064,1963.27,INV-1064
+2026-11-23,JE-10787,Accounts Receivable,Payment received - Acme Corp INV-1067,405.68,INV-1067
+2026-11-23,JE-10788,Accounts Receivable,Payment received - Juniper Events INV-1123,1209.57,
+2026-11-23,JE-10789,Accounts Receivable,Payment received - Juniper Events INV-1125,2443.94,
+2026-11-23,JE-10790,Accounts Receivable,Payment received - Evergreen Dental INV-1126,2902.47,
+2026-11-23,JE-10791,Software Subscriptions,QuickBooks Online subscription,-331.97,POS-PYQBGI
+2026-11-23,JE-10792,Software Subscriptions,QuickBooks Online subscription,-294.77,
+2026-11-23,JE-10793,Accounts Receivable,Payment received - Foxglove Bakery INV-1170,2487.53,WIRE-Q68YYV
+2026-11-23,JE-10794,Accounts Receivable,Payment received - Ironwood Fitness INV-1180,1218.55,ACH-B6PEPS
+2026-11-23,JE-10795,Accounts Payable,Bill payment - Sysco BILL-601,-1975.27,BILL-601
+2026-11-23,JE-10796,Accounts Payable,Bill payment - Uline BILL-615,-4913.24,
+2026-11-23,JE-10797,Merchant Settlements,Square settlement,1756.41,
+2026-11-23,JE-10798,Merchant Settlements,Square settlement,1375.64,STL-1JZICU
+2026-11-23,JE-10799,Software Subscriptions,Zoom subscription,-336.62,
+2026-11-23,JE-10800,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1237,1506.53,INV-1237
+2026-11-23,JE-10801,Accounts Receivable,Payment received - Delta Logistics INV-1251,1739.72,ACH-RELSWT
+2026-11-23,JE-10802,Accounts Receivable,Payment received - Delta Logistics INV-1254,2052.96,
+2026-11-23,JE-10803,Merchant Settlements,Square settlement,1697.73,
+2026-11-23,JE-10804,Accounts Payable,Bill payment - Staples BILL-652,-2976.10,ACH-OVMBYP
+2026-11-23,JE-10805,Merchant Settlements,Square settlement,1468.33,
+2026-11-23,JE-10806,Software Subscriptions,Zoom subscription,-132.71,
+2026-11-23,JE-10807,Accounts Receivable,Payment received - Acme Corp INV-1271,2090.99,ACH-YSR9R8
+2026-11-23,JE-10808,Merchant Settlements,Square settlement,1064.37,STL-LOJO12
+2026-11-23,JE-10809,Accounts Receivable,Payment received - Acme Corp INV-1291,2595.33,INV-1291
+2026-11-23,JE-10810,Merchant Settlements,Square settlement,441.81,STL-7K276P
+2026-11-23,JE-10811,Accounts Payable,Bill payment - Grainger BILL-701,-3327.94,ACH-3EROKD
+2026-11-23,JE-10812,Merchant Settlements,Square settlement,1732.85,
+2026-11-23,JE-10813,Merchant Settlements,Square settlement,1121.93,
+2026-11-23,JE-10814,Merchant Settlements,Square settlement,960.81,STL-QC1IQE
+2026-11-23,JE-10815,Accounts Receivable,Payment received - Evergreen Dental INV-1338,2466.08,WIRE-IR9OK0
+2026-11-23,JE-10816,Merchant Settlements,Square settlement,1064.37,STL-LOJO12
+2026-11-24,JE-10817,Contract Labor,Contractor payment - Diego Patel,-950.00,
+2026-11-24,JE-10818,Contract Labor,Contractor payment - Zara Nguyen,-2600.00,
+2026-11-24,JE-10819,Contract Labor,Contractor payment - Aisha Ali,-250.00,
+2026-11-24,JE-10820,Contract Labor,Contractor payment - Ivan Kim,-450.00,
+2026-11-24,JE-10821,Accounts Receivable,Payment received - Acme Corp INV-1044,1504.30,
+2026-11-24,JE-10822,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-556,-2518.31,
+2026-11-24,JE-10823,Accounts Payable,Bill payment - Uline BILL-573,-1052.90,
+2026-11-24,JE-10824,Accounts Receivable,Payment received - Granite Peak Co INV-1161,2308.16,ACH-DDLUEZ
+2026-11-24,JE-10825,Accounts Receivable,Payment received - Ironwood Fitness INV-1199,749.55,INV-1199
+2026-11-24,JE-10826,Accounts Receivable,Payment received - Evergreen Dental INV-1219,756.90,INV-1219
+2026-11-24,JE-10827,Software Subscriptions,QuickBooks Online subscription,-235.47,POS-Q02035
+2026-11-24,JE-10828,Merchant Settlements,Square settlement,1631.55,
+2026-11-24,JE-10829,Accounts Payable,Bill payment - Sysco BILL-659,-3587.28,BILL-659
+2026-11-24,JE-10830,Accounts Payable,Bill payment - Comcast Business BILL-661,-572.20,ACH-4OBQP2
+2026-11-24,JE-10831,Accounts Payable,Bill payment - Uline BILL-669,-4741.04,BILL-669
+2026-11-24,JE-10832,Accounts Payable,Bill payment - Office Depot BILL-677,-4014.19,ACH-1JZFVW
+2026-11-24,JE-10833,Merchant Settlements,Square settlement,1156.39,
+2026-11-24,JE-10834,Merchant Settlements,Square settlement,1681.37,
+2026-11-24,JE-10835,Accounts Receivable,Payment received - Ironwood Fitness INV-1321,2453.81,INV-1321
+2026-11-24,JE-10836,Accounts Payable,Bill payment - Uline BILL-723,-3236.87,BILL-723
+2026-11-24,JE-10837,Accounts Payable,Bill payment - Office Depot BILL-733,-2196.83,ACH-H5UZU6
+2026-11-25,JE-10838,Contract Labor,Contractor payment - Zara Brown,-950.00,
+2026-11-25,JE-10839,Contract Labor,Contractor payment - Chen Muller,-650.00,
+2026-11-25,JE-10840,Accounts Payable,Bill payment - Uline BILL-570,-4715.16,
+2026-11-25,JE-10841,Sales Returns,Refund - Acme Corp,-1453.02,
+2026-11-25,JE-10842,Accounts Payable,Bill payment - Staples BILL-579,-2896.02,BILL-579
+2026-11-25,JE-10843,Software Subscriptions,QuickBooks Online subscription,-155.80,
+2026-11-25,JE-10844,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-583,-1245.67,ACH-SGQ66R
+2026-11-25,JE-10845,Merchant Settlements,Square settlement,399.42,
+2026-11-25,JE-10846,Merchant Settlements,Square settlement,1164.72,STL-C6PC0D
+2026-11-25,JE-10847,Accounts Payable,Bill payment - Sysco BILL-585,-852.61,
+2026-11-25,JE-10848,Merchant Settlements,Square settlement,1356.43,
+2026-11-25,JE-10849,Merchant Settlements,Square settlement,521.23,
+2026-11-25,JE-10850,Accounts Payable,Bill payment - Office Depot BILL-636,-3863.23,ACH-QDPPL2
+2026-11-25,JE-10851,Merchant Settlements,Square settlement,1104.83,STL-XP7UY6
+2026-11-25,JE-10852,Accounts Receivable,Payment received - Acme Corp INV-1256,365.64,WIRE-AQM5LW
+2026-11-25,JE-10853,Merchant Settlements,Square settlement,1472.92,
+2026-11-25,JE-10854,Software Subscriptions,Dropbox subscription,-392.78,
+2026-11-25,JE-10855,Software Subscriptions,QuickBooks Online subscription,-376.92,
+2026-11-25,JE-10856,Accounts Payable,Bill payment - Sysco BILL-666,-1215.03,BILL-666
+2026-11-25,JE-10857,Software Subscriptions,Slack subscription,-316.84,
+2026-11-25,JE-10858,Accounts Payable,Bill payment - Staples BILL-689,-3749.76,BILL-689
+2026-11-25,JE-10859,Merchant Settlements,Square settlement,392.86,
+2026-11-25,JE-10860,Accounts Payable,Bill payment - Uline BILL-699,-2756.18,BILL-699
+2026-11-25,JE-10861,Accounts Payable,Bill payment - Staples BILL-706,-3968.14,ACH-ZYTOFE
+2026-11-25,JE-10862,Accounts Receivable,Payment received - Foxglove Bakery INV-1304,3264.50,WIRE-1WB39R
+2026-11-25,JE-10863,Accounts Receivable,Payment received - Ironwood Fitness INV-1319,1844.89,WIRE-RPUE3H
+2026-11-25,JE-10864,Accounts Receivable,Payment received - Delta Logistics INV-1320,1762.78,WIRE-IGLRON
+2026-11-25,JE-10865,Merchant Settlements,Square settlement,1214.19,STL-YB413U
+2026-11-26,JE-10866,Contract Labor,Contractor payment - Aisha Smith,-1450.00,
+2026-11-26,JE-10867,Contract Labor,Contractor payment - Kofi Haddad,-2600.00,
+2026-11-26,JE-10868,Contract Labor,Contractor payment - Lena Haddad,-2200.00,
+2026-11-26,JE-10869,Contract Labor,Contractor payment - Sofia Nguyen,-250.00,
+2026-11-26,JE-10870,Accounts Payable,Check 1101 - Pacific Gas & Electric,-1529.20,CHK-1101
+2026-11-26,JE-10871,Accounts Payable,Check 1109 - Sysco,-2454.67,CHK-1109
+2026-11-26,JE-10872,Accounts Payable,Check 1112 - Sysco,-3889.11,CHK-1112
+2026-11-26,JE-10873,Accounts Payable,Check 1113 - FedEx,-2130.85,CHK-1113
+2026-11-26,JE-10874,Accounts Payable,Check 1117 - Sysco,-3042.63,CHK-1117
+2026-11-26,JE-10875,Merchant Settlements,Square settlement,624.10,
+2026-11-26,JE-10876,Merchant Settlements,Square settlement,1371.57,
+2026-11-26,JE-10877,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-581,-775.96,BILL-581
+2026-11-26,JE-10878,Accounts Receivable,Payment received - Granite Peak Co INV-1166,2770.74,ACH-DUV9W4
+2026-11-26,JE-10879,Accounts Payable,Bill payment - FedEx BILL-596,-2204.00,ACH-L47HTC
+2026-11-26,JE-10880,Accounts Payable,Bill payment - Sysco BILL-600,-3760.81,ACH-KV1273
+2026-11-26,JE-10881,Software Subscriptions,Google Workspace subscription,-47.30,
+2026-11-26,JE-10882,Software Subscriptions,Zoom subscription,-133.01,POS-GDYKJX
+2026-11-26,JE-10883,Merchant Settlements,Square settlement,1668.81,
+2026-11-26,JE-10884,Accounts Receivable,Payment received - Granite Peak Co INV-1204,313.95,ACH-NY0OEW
+2026-11-26,JE-10885,Accounts Receivable,Payment received - Delta Logistics INV-1209,921.70,WIRE-BZBUHO
+2026-11-26,JE-10886,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-619,-2448.50,ACH-EK8HR5
+2026-11-26,JE-10887,Accounts Payable,Bill payment - Sysco BILL-630,-2442.05,BILL-630
+2026-11-26,JE-10888,Accounts Receivable,Payment received - Juniper Events INV-1229,1990.19,INV-1229
+2026-11-26,JE-10889,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1260,2590.38,ACH-GGT1L3
+2026-11-26,JE-10890,Merchant Settlements,Square settlement,1058.44,STL-813ZJC
+2026-11-26,JE-10891,Software Subscriptions,Zoom subscription,-385.99,POS-MN5UEA
+2026-11-26,JE-10892,Software Subscriptions,Google Workspace subscription,-37.22,POS-NKXK06
+2026-11-26,JE-10893,Merchant Settlements,Square settlement,1464.46,
+2026-11-26,JE-10894,Merchant Settlements,Square settlement,643.26,STL-FFIIDC
+2026-11-26,JE-10895,Accounts Receivable,Payment received - Evergreen Dental INV-1290,2445.53,WIRE-YI8T2V
+2026-11-26,JE-10896,Accounts Payable,Bill payment - Pacific Gas & Electric BILL-708,-2982.81,BILL-708
+2026-11-26,JE-10897,Accounts Receivable,Payment received - Ironwood Fitness INV-1308,3318.05,ACH-747K5O
+2026-11-26,JE-10898,Merchant Settlements,Square settlement,846.88,STL-XOVMRR
+2026-11-26,JE-10899,Merchant Settlements,Square settlement,684.37,STL-4UAHS5
+2026-11-26,JE-10900,Software Subscriptions,Mailchimp subscription,-187.78,
+2026-11-26,JE-10901,Merchant Settlements,Square settlement,1763.31,STL-PW98WS
+2026-11-26,JE-10902,Accounts Receivable,Payment received - Harbor Health INV-1342,2209.38,ACH-HIZ0ER
+2026-11-26,JE-10903,Accounts Receivable,Payment received - Brightline Studio INV-1347,3630.67,ACH-NLP8OH
+2026-11-27,JE-10904,Contract Labor,Contractor payment - James Mensah,-1450.00,
+2026-11-27,JE-10905,Contract Labor,Contractor payment - Aisha Ali,-100.00,
+2026-11-27,JE-10906,Contract Labor,Contractor payment - Zara Petrov,-1950.00,
+2026-11-27,JE-10907,Contract Labor,Contractor payment - Emma Haddad,-2850.00,
+2026-11-27,JE-10908,Contract Labor,Contractor payment - Priya Mensah,-2850.00,
+2026-11-27,JE-10909,Contract Labor,Contractor payment - Ana Smith,-2850.00,
+2026-11-27,JE-10910,Contract Labor,Contractor payment - James Smith,-450.00,
+2026-11-27,JE-10911,Accounts Payable,Check 1103 - Pacific Gas & Electric,-1395.30,CHK-1103
+2026-11-27,JE-10912,Accounts Payable,Check 1104 - Office Depot,-192.68,CHK-1104
+2026-11-27,JE-10913,Accounts Payable,Check 1108 - Grainger,-262.18,CHK-1108
+2026-11-27,JE-10914,Accounts Payable,Check 1110 - Uline,-3583.44,CHK-1110
+2026-11-27,JE-10915,Accounts Payable,Check 1119 - Grainger,-481.14,CHK-1119
+2026-11-27,JE-10916,Accounts Payable,Check 1120 - Office Depot,-3117.04,CHK-1120
+2026-11-27,JE-10917,Accounts Payable,Bill payment - Sysco BILL-568,-3868.46,
+2026-11-27,JE-10918,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1139,900.02,INV-1139
+2026-11-27,JE-10919,Accounts Receivable,Payment received - Acme Corp INV-1141,1736.06,INV-1141
+2026-11-27,JE-10920,Accounts Receivable,Payment received - Delta Logistics INV-1143,1362.28,INV-1143
+2026-11-27,JE-10921,Accounts Receivable,Payment received - Brightline Studio INV-1147,331.47,INV-1147
+2026-11-27,JE-10922,Accounts Payable,Bill payment - Uline BILL-577,-1651.39,ACH-GOY5YA
+2026-11-27,JE-10923,Accounts Receivable,Payment received - Harbor Health INV-1159,3959.31,INV-1159
+2026-11-27,JE-10924,Software Subscriptions,Zoom subscription,-138.36,
+2026-11-27,JE-10925,Merchant Settlements,Square settlement,1405.09,
+2026-11-27,JE-10926,Accounts Payable,Bill payment - Sysco BILL-608,-4127.34,BILL-608
+2026-11-27,JE-10927,Merchant Settlements,Square settlement,1006.53,STL-58PTCC
+2026-11-27,JE-10928,Accounts Receivable,Payment received - Acme Corp INV-1213,1956.60,ACH-CX9Q7S
+2026-11-27,JE-10929,Accounts Receivable,Payment received - Harbor Health INV-1218,3208.89,INV-1218
+2026-11-27,JE-10930,Accounts Receivable,Payment received - Acme Corp INV-1223,2906.77,WIRE-A85L90
+2026-11-27,JE-10931,Merchant Settlements,Square settlement,1185.68,STL-OSTT15
+2026-11-27,JE-10932,Accounts Payable,Bill payment - Comcast Business BILL-648,-1115.30,ACH-V4TRQB
+2026-11-27,JE-10933,Accounts Payable,Bill payment - Uline BILL-653,-3465.52,ACH-XCCTW7
+2026-11-27,JE-10934,Accounts Receivable,Payment received - Granite Peak Co INV-1268,1181.32,
+2026-11-27,JE-10935,Accounts Receivable,Payment received - Brightline Studio INV-1293,602.01,
+2026-11-27,JE-10936,Accounts Receivable,Payment received - Brightline Studio INV-1299,1481.56,INV-1299
+2026-11-27,JE-10937,Accounts Receivable,Payment received - Delta Logistics INV-1318,1177.35,WIRE-4B2R0N
+2026-11-27,JE-10938,Merchant Settlements,Square settlement,1059.19,
+2026-11-27,JE-10939,Software Subscriptions,Zoom subscription,-118.60,POS-8ZC79G
+2026-11-27,JE-10940,Merchant Settlements,Square settlement,1210.64,STL-WX201Y
+2026-11-28,JE-10941,Contract Labor,Contractor payment - Chen Petrov,-950.00,
+2026-11-28,JE-10942,Contract Labor,Contractor payment - Fatima Tanaka,-1800.00,
+2026-11-28,JE-10943,Contract Labor,Contractor payment - Kofi Silva,-1950.00,
+2026-11-28,JE-10944,Accounts Payable,Check 1114 - Pacific Gas & Electric,-3247.88,CHK-1114
+2026-11-28,JE-10945,Accounts Payable,Check 1118 - FedEx,-873.54,CHK-1118
+2026-11-28,JE-10946,Accounts Receivable,Payment received - Brightline Studio INV-1142,1519.92,INV-1142
+2026-11-28,JE-10947,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1146,336.10,INV-1146
+2026-11-28,JE-10948,Accounts Payable,Bill payment - Sysco BILL-603,-3118.50,ACH-JMQT9D
+2026-11-28,JE-10949,Merchant Settlements,Square settlement,446.02,STL-7Z13KG
+2026-11-28,JE-10950,Merchant Settlements,Square settlement,1551.22,
+2026-11-28,JE-10951,Merchant Settlements,Square settlement,1113.94,STL-W55OX9
+2026-11-28,JE-10952,Accounts Receivable,Payment received - Delta Logistics INV-1258,3347.08,WIRE-5DK0FG
+2026-11-28,JE-10953,Accounts Payable,Bill payment - Grainger BILL-654,-3140.72,ACH-PQIESI
+2026-11-28,JE-10954,Software Subscriptions,Adobe subscription,-63.21,POS-F7QKQT
+2026-11-28,JE-10955,Accounts Payable,Bill payment - Sysco BILL-686,-2711.09,BILL-686
+2026-11-28,JE-10956,Accounts Receivable,Payment received - Harbor Health INV-1305,2937.14,ACH-W5T2FG
+2026-11-28,JE-10957,Merchant Settlements,Square settlement,1218.24,STL-SFW3LD
+2026-11-28,JE-10958,Software Subscriptions,Slack subscription,-372.08,POS-X53I2S
+2026-11-28,JE-10959,Merchant Settlements,Square settlement,1798.70,STL-IQS61I
+2026-11-28,JE-10960,Merchant Settlements,Square settlement,1679.48,
+2026-11-28,JE-10961,Accounts Receivable,Payment received - Granite Peak Co INV-1330,2962.87,ACH-833OOB
+2026-11-29,JE-10962,Membership Revenue,Membership - Chen Patel $149 plan,149.00,
+2026-11-29,JE-10963,Accounts Payable,Check 1106 - Comcast Business,-1758.10,CHK-1106
+2026-11-29,JE-10964,Accounts Payable,Check 1116 - FedEx,-666.21,CHK-1116
+2026-11-29,JE-10965,Accounts Receivable,Payment received - Granite Peak Co INV-1116,1900.67,INV-1116
+2026-11-29,JE-10966,Accounts Receivable,Payment received - Cedar & Pine LLC INV-1140,2410.89,INV-1140
+2026-11-29,JE-10967,Software Subscriptions,Mailchimp subscription,-123.52,POS-N8E20Q
+2026-11-29,JE-10968,Software Subscriptions,Google Workspace subscription,-265.59,
+2026-11-29,JE-10969,Merchant Settlements,Square settlement,1016.00,STL-ZLF1K5
+2026-11-29,JE-10970,Accounts Receivable,Payment received - Brightline Studio INV-1217,1291.89,ACH-CP28T6
+2026-11-29,JE-10971,Software Subscriptions,Dropbox subscription,-171.77,POS-9ILPVU
+2026-11-29,JE-10972,Accounts Payable,Bill payment - Office Depot BILL-658,-1191.25,ACH-97F9SJ
+2026-11-29,JE-10973,Accounts Payable,Bill payment - Uline BILL-692,-4739.50,ACH-02O6D4
+2026-11-29,JE-10974,Accounts Receivable,Payment received - Ironwood Fitness INV-1341,864.44,INV-1341
+2026-11-29,JE-10975,Software Subscriptions,Slack subscription,-281.02,POS-LY99DB
+2026-11-29,JE-10976,Software Subscriptions,QuickBooks Online subscription,-16.04,
+2026-11-30,JE-10977,Accounts Payable,Check 1102 - Office Depot,-3984.89,CHK-1102
+2026-11-30,JE-10978,Accounts Payable,Check 1105 - Comcast Business,-2345.99,CHK-1105
+2026-11-30,JE-10979,Accounts Payable,Check 1107 - Comcast Business,-350.75,CHK-1107
+2026-11-30,JE-10980,Accounts Payable,Check 1111 - Grainger,-3131.69,CHK-1111
+2026-11-30,JE-10981,Accounts Payable,Check 1115 - Staples,-439.43,CHK-1115
+2026-11-30,JE-10982,Accounts Receivable,Payment received - Evergreen Dental INV-1138,1283.12,INV-1138
+2026-11-30,JE-10983,Accounts Receivable,Payment received - Delta Logistics INV-1144,3096.93,INV-1144
+2026-11-30,JE-10984,Accounts Receivable,Payment received - Juniper Events INV-1145,2570.16,INV-1145
+2026-11-30,JE-10985,Payroll Expense,Payroll net pay 2026-11-30,-13731.81,PR-D0OL42
+2026-11-30,JE-10986,Accounts Receivable,Payment received - Evergreen Dental INV-1189,1808.59,WIRE-EQ7GKJ
+2026-11-30,JE-10987,Accounts Receivable,Payment received - Foxglove Bakery INV-1243,1418.50,WIRE-LZ5GV5
+2026-11-30,JE-10988,Accounts Payable,Bill payment - Grainger BILL-722,-1101.33,ACH-MONPYE
+2026-11-30,JE-10989,Accounts Receivable,Payment received - Brightline Studio INV-1332,2459.05,WIRE-0W9O0E

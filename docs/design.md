@@ -67,6 +67,8 @@ Each option carries the **evidence** found for it, spelled out in plain words: a
 
 **Coin tosses never reach a model.** If two or more candidates have the same amount and the evidence doesn't favour one of them (look-alike payments from one payer, or several $99 lines that say only "MOBILE DEPOSIT"), the line goes straight to a person. Any pick there would be a guess. In the first local benchmark, every wrong model match came from exactly these cases. (`skip_indistinguishable`, on by default.)
 
+**Groups need independent proof.** In a busy month, unrelated entries add up to a deposit by coincidence surprisingly often, and a model can't check a sum any better than the rules can. A group the rules couldn't prove is only shown to a model if the bank line states how many items it holds, the group has exactly that many, and every member's amount is unique in the ledger.
+
 Each question is built fresh just before the call, so a line matched earlier can't be offered twice. Items are handled **largest amount first**, so a limited budget is spent where the money is.
 
 ### Tier 2: decision model
